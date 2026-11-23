@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+:root {
+  /* Burgundy & Champagne Default Theme (overridden at runtime by BrandingProvider) */
+  --brand-primary-dark: #542B35;
+  --brand-primary: #914F59;
+  --brand-secondary: #D6BDA5;
+  --brand-accent: #B87950;
+  --brand-bg: #F5F0E9;
+  --brand-surface: #FFFFFF;
+  --brand-surface-subtle: #FAF7F3;
+  --brand-text: #292725;
+  --brand-text-muted: #827A74;
+  --brand-border: #E5DCD2;
+  --brand-on-primary: #FFFFFF;
+  --brand-on-dark: #FFFFFF;
+
+  /* Semantic Status Palette tuned to Warm Hospitality Neutrals */
+  --status-success: #2F6F4E;
+  --status-success-bg: #EDF5F0;
+  --status-success-border: #C7DFD0;
+  --status-warning: #9A6324;
+  --status-warning-bg: #FBF3E8;
+  --status-warning-border: #EAD5B7;
+  --status-danger: #A63A3A;
+  --status-danger-bg: #FAEDED;
+  --status-danger-border: #EBC9C9;
+  --status-info: #6B4C58;
+  --status-info-bg: #F4ECEE;
+  --status-info-border: #DFCED3;
+
+  /* Typography */
+  --font-heading-active: var(--font-plus-jakarta), var(--font-inter), system-ui, sans-serif;
+  --font-body-active: var(--font-inter), system-ui, sans-serif;
+  --font-mono-active: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Radii & Elevation */
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-modal: 1rem;
+  --shadow-card: 0 1px 2px 0 rgba(41, 39, 37, 0.04);
+  --shadow-elevated: 0 10px 25px -5px rgba(41, 39, 37, 0.09), 0 4px 10px -4px rgba(41, 39, 37, 0.05);
+}
+
+@theme inline {
+  --color-primary: var(--brand-primary);
+  --color-primary-dark: var(--brand-primary-dark);
+  --color-secondary: var(--brand-secondary);
+  --color-accent: var(--brand-accent);
+  --color-background: var(--brand-bg);
+  --color-card: var(--brand-surface);
+  --color-border: var(--brand-border);
+  --color-text-main: var(--brand-text);
+  --color-text-sub: var(--brand-text-muted);
+  --color-success: var(--status-success);
+  --color-warning: var(--status-warning);
+  --color-danger: var(--status-danger);
+
+  --animate-fade-in: fade-in 0.16s ease-out;
+  --animate-slide-up: slide-up 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-down: slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+body {
+  background-color: var(--brand-bg);
+  color: var(--brand-text);
+  font-family: var(--font-body-active);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading-active);
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono-active);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-secondary);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-text-muted);
+}
+
+html,
+body,
+main,
+div {
+  scrollbar-gutter: auto;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Form control focus ring */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-primary) 18%, transparent);
+}
+
+/* Surface utility */
+.dashboard-card {
+  background-color: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.dashboard-card:hover {
+  box-shadow: var(--shadow-elevated);
+}
