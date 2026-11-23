@@ -1,0 +1,41 @@
+FROM node:20-alpine AS base
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable && corepack prepare pnpm@10.12.4 --activate
+
+FROM base AS builder
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json tsconfig.base.json ./
+
+COPY packages/config/package.json ./packages/config/
+COPY packages/core/package.json ./packages/core/
+COPY packages/eslint/package.json ./packages/eslint/
+COPY packages/shared/package.json ./packages/shared/
+COPY packages/tsconfig/package.json ./packages/tsconfig/
+COPY packages/types/package.json ./packages/types/
+COPY packages/ui/package.json ./packages/ui/
+COPY apps/mcp/package.json ./apps/mcp/
+
+RUN pnpm install --frozen-lockfile
+
+COPY packages ./packages
+COPY apps/mcp ./apps/mcp
+
+RUN pnpm --filter=@apps/mcp build
+
+FROM base AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+
+COPY --from=builder /app/package.json /app/pnpm-lock.yaml /app/pnpm-workspace.yaml ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/packages ./packages
+COPY --from=builder /app/apps/mcp/dist ./apps/mcp/dist
+COPY --from=builder /app/apps/mcp/package.json ./apps/mcp/package.json
+COPY --from=builder /app/apps/mcp/node_modules ./apps/mcp/node_modules
+
+WORKDIR /app/apps/mcp
+
+EXPOSE 3002
+CMD ["node", "dist/index.js"]

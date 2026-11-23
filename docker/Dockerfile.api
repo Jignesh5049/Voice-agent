@@ -1,0 +1,65 @@
+FROM node:20-alpine AS base
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable && corepack prepare pnpm@10.12.4 --activate
+
+FROM base AS builder
+WORKDIR /app
+
+# Copy monorepo configuration
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json tsconfig.base.json ./
+
+# Copy all package definitions
+COPY packages/config/package.json ./packages/config/
+COPY packages/core/package.json ./packages/core/
+COPY packages/eslint/package.json ./packages/eslint/
+COPY packages/shared/package.json ./packages/shared/
+COPY packages/tsconfig/package.json ./packages/tsconfig/
+COPY packages/types/package.json ./packages/types/
+COPY packages/ui/package.json ./packages/ui/
+COPY apps/api/package.json ./apps/api/
+
+# Install dependencies
+RUN pnpm install --frozen-lockfile
+
+# Copy source trees
+COPY packages ./packages
+COPY apps/api ./apps/api
+
+# Generate Prisma Client & Build API
+WORKDIR /app/apps/api
+RUN pnpm prisma generate
+WORKDIR /app
+RUN pnpm --filter=@apps/api build
+
+FROM base AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+
+# Copy workspace files and built outputs
+COPY --from=builder /app/package.json /app/pnpm-lock.yaml /app/pnpm-workspace.yaml ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/packages ./packages
+COPY --from=builder /app/apps/api/dist ./apps/api/dist
+COPY --from=builder /app/apps/api/package.json ./apps/api/package.json
+COPY --from=builder /app/apps/api/prisma ./apps/api/prisma
+COPY --from=builder /app/apps/api/node_modules ./apps/api/node_modules
+
+WORKDIR /app/apps/api
+
+EXPOSE 3000
+# `migrate deploy`, not `db push`.
+#
+# db push syncs the database to schema.prisma directly and never reads the
+# migrations folder, so there was no history, no review, and no rollback for a
+# system holding real orders and customer phone numbers.
+#
+# The entrypoint handles the one-time baseline (P3005) that switching from
+# db push requires, because this is deployed by Dokploy against RDS where there
+# is no dependable way to exec into a container that is crash-looping — which is
+# precisely what a missed baseline causes. A failed migration still stops the
+# API: serving a half-migrated schema is worse than being down.
+COPY docker/api-entrypoint.sh /usr/local/bin/api-entrypoint.sh
+RUN chmod +x /usr/local/bin/api-entrypoint.sh
+
+CMD ["/usr/local/bin/api-entrypoint.sh"]

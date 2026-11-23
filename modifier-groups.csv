@@ -1,0 +1,84 @@
+groupId,groupName,required,minSelections,maxSelections,groupOrder,modifierName,priceAdjustment,modifierOrder
+grp_yiros_meat,Yiros Meat,true,1,1,0,Chicken,0,0
+grp_yiros_meat,Yiros Meat,true,1,1,0,Lamb,0,1
+grp_fish_prep,Fish Preparation,true,1,1,1,Crumbed,0,0
+grp_fish_prep,Fish Preparation,true,1,1,1,Battered,0,1
+grp_hot_chicken_roll_sauce,Hot Chicken Roll Sauce,true,1,1,2,Gravy,0,0
+grp_hot_chicken_roll_sauce,Hot Chicken Roll Sauce,true,1,1,2,Mayo,0,1
+grp_hot_lamb_roll_sauce,Hot Lamb Roll Sauce,true,1,1,3,Gravy,0,0
+grp_hot_lamb_roll_sauce,Hot Lamb Roll Sauce,true,1,1,3,Tzatziki,0,1
+grp_salad_type,Salad Type,true,1,1,4,Coleslaw,0,0
+grp_salad_type,Salad Type,true,1,1,4,Potato,0,1
+grp_salad_type,Salad Type,true,1,1,4,Pumpkin & Feta,0,2
+grp_salad_type,Salad Type,true,1,1,4,Chicken Pesto Pasta,0,3
+grp_salad_type,Salad Type,true,1,1,4,Tabouli,0,4
+grp_salad_type,Salad Type,true,1,1,4,Mediterranean,0,5
+grp_salad_type,Salad Type,true,1,1,4,Greek,0,6
+grp_salad_type,Salad Type,true,1,1,4,Seafood,0,7
+grp_salad_choice_1,Salad Choice 1,true,1,1,5,Coleslaw,0,0
+grp_salad_choice_1,Salad Choice 1,true,1,1,5,Potato,0,1
+grp_salad_choice_1,Salad Choice 1,true,1,1,5,Pumpkin & Feta,0,2
+grp_salad_choice_1,Salad Choice 1,true,1,1,5,Chicken Pesto Pasta,0,3
+grp_salad_choice_1,Salad Choice 1,true,1,1,5,Tabouli,0,4
+grp_salad_choice_1,Salad Choice 1,true,1,1,5,Mediterranean,0,5
+grp_salad_choice_1,Salad Choice 1,true,1,1,5,Greek,0,6
+grp_salad_choice_1,Salad Choice 1,true,1,1,5,Seafood,0,7
+grp_salad_choice_2,Salad Choice 2,true,1,1,6,Coleslaw,0,0
+grp_salad_choice_2,Salad Choice 2,true,1,1,6,Potato,0,1
+grp_salad_choice_2,Salad Choice 2,true,1,1,6,Pumpkin & Feta,0,2
+grp_salad_choice_2,Salad Choice 2,true,1,1,6,Chicken Pesto Pasta,0,3
+grp_salad_choice_2,Salad Choice 2,true,1,1,6,Tabouli,0,4
+grp_salad_choice_2,Salad Choice 2,true,1,1,6,Mediterranean,0,5
+grp_salad_choice_2,Salad Choice 2,true,1,1,6,Greek,0,6
+grp_salad_choice_2,Salad Choice 2,true,1,1,6,Seafood,0,7
+grp_kids_side,Kids Side,true,1,1,7,Chips,0,0
+grp_kids_side,Kids Side,true,1,1,7,Salad,0,1
+grp_kids_sauce,Kids Sauce,true,1,1,8,Tomato Sauce,0,0
+grp_kids_sauce,Kids Sauce,true,1,1,8,Gravy,0,1
+grp_kids_drink,Kids Drink,true,1,1,9,Juice,0,0
+grp_kids_drink,Kids Drink,true,1,1,9,Water,0,1
+grp_gyros_filling,Gyros Filling,true,1,1,10,Chicken,0,0
+grp_gyros_filling,Gyros Filling,true,1,1,10,Lamb,0,1
+grp_gyros_filling,Gyros Filling,true,1,1,10,Combo,0,2
+grp_600ml_flavour,600mL Flavour,true,1,1,11,Coke,0,0
+grp_600ml_flavour,600mL Flavour,true,1,1,11,Coke Zero,0,1
+grp_600ml_flavour,600mL Flavour,true,1,1,11,Fanta,0,2
+grp_600ml_flavour,600mL Flavour,true,1,1,11,Sprite,0,3
+grp_600ml_flavour,600mL Flavour,true,1,1,11,Lemonade,0,4
+grp_600ml_flavour,600mL Flavour,true,1,1,11,Sprite Lemon,0,5
+grp_600ml_flavour,600mL Flavour,true,1,1,11,Pasito,0,6
+grp_can_flavour,Can Flavour,true,1,1,12,Coke,0,0
+grp_can_flavour,Can Flavour,true,1,1,12,Coke Zero,0,1
+grp_can_flavour,Can Flavour,true,1,1,12,Fanta,0,2
+grp_can_flavour,Can Flavour,true,1,1,12,Sprite,0,3
+grp_can_flavour,Can Flavour,true,1,1,12,Lemonade,0,4
+grp_125l_flavour,1.25L Flavour,true,1,1,13,Coke,0,0
+grp_125l_flavour,1.25L Flavour,true,1,1,13,Coke Zero,0,1
+grp_125l_flavour,1.25L Flavour,true,1,1,13,Fanta,0,2
+grp_125l_flavour,1.25L Flavour,true,1,1,13,Sprite,0,3
+grp_125l_flavour,1.25L Flavour,true,1,1,13,Lemonade,0,4
+grp_125l_flavour,1.25L Flavour,true,1,1,13,Sprite Lemon,0,5
+grp_125l_flavour,1.25L Flavour,true,1,1,13,Pasito,0,6
+grp_yiros_combo_choice,Yiros Combo Choice,true,1,1,14,Charcoal Yiros,0,0
+grp_yiros_combo_choice,Yiros Combo Choice,true,1,1,14,Euro Yiros,0,1
+grp_yiros_combo_choice,Yiros Combo Choice,true,1,1,14,Firestarter Yiros,0,2
+grp_yiros_combo_choice,Yiros Combo Choice,true,1,1,14,Fish Yiros,0,3
+grp_yiros_combo_choice,Yiros Combo Choice,true,1,1,14,Falafel Yiros,0,4
+grp_yiros_combo_choice,Yiros Combo Choice,true,1,1,14,Veggie Yiros,0,5
+grp_burger_combo_choice,Burger Combo Choice,true,1,1,15,Chicken Fillet & Bacon Burger,0,0
+grp_burger_combo_choice,Burger Combo Choice,true,1,1,15,Ham Burger,0,1
+grp_burger_combo_choice,Burger Combo Choice,true,1,1,15,Hamburger with the Lot,0,2
+grp_burger_combo_choice,Burger Combo Choice,true,1,1,15,Steak Burger,0,3
+grp_burger_combo_choice,Burger Combo Choice,true,1,1,15,Steak Burger with the Lot,0,4
+grp_burger_combo_choice,Burger Combo Choice,true,1,1,15,Chicken Schnitzel Burger,0,5
+grp_burger_combo_choice,Burger Combo Choice,true,1,1,15,Chicken Fillet Burger,0,6
+grp_burger_combo_choice,Burger Combo Choice,true,1,1,15,Sweet Chilli Tender Chicken Burger,0,7
+grp_burger_combo_choice,Burger Combo Choice,true,1,1,15,Veggie Burger,0,8
+grp_burger_combo_choice,Burger Combo Choice,true,1,1,15,Fish Burger,0,9
+grp_burger_combo_choice,Burger Combo Choice,true,1,1,15,Beef Schnitzel Burger,0,10
+grp_gyros_sauce,Gyros Sauce,true,1,1,16,Tzatziki,0,0
+grp_gyros_sauce,Gyros Sauce,true,1,1,16,BBQ,0,1
+grp_gyros_sauce,Gyros Sauce,true,1,1,16,Sweet Chilli,0,2
+grp_gyros_sauce,Gyros Sauce,true,1,1,16,Tomato,0,3
+grp_gyros_sauce,Gyros Sauce,true,1,1,16,Hot Chilli,0,4
+grp_gyros_sauce,Gyros Sauce,true,1,1,16,Mayo,0,5

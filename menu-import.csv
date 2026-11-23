@@ -1,0 +1,128 @@
+category,name,price,description,available,modifierGroups
+Combos,AB Meal Combo,23,Gyros + 600mL drink,true,600mL Flavour
+Combos,Yiros Combo,26.99,Any Yiros + small chips + 600mL drink,true,600mL Flavour|Yiros Combo Choice
+Combos,Burger Combo,20.99,Any burger + small chips + 600mL drink,true,600mL Flavour|Burger Combo Choice
+Combos,Chicken Schnitzel Combo,18.99,Chicken schnitzel + chips + gravy + 600mL drink,true,600mL Flavour
+Charcoal Chicken,Whole Chicken,20,Ask in how many pieces to cut,true,
+Charcoal Chicken,Half Chicken,11,,true,
+Charcoal Chicken,Half Chicken + Chips & Gravy,15.5,,true,
+Charcoal Chicken,Quarter Chicken,7.5,,true,
+Charcoal Chicken,Quarter Chicken + Chips & Gravy,12.5,,true,
+Yiros,Charcoal Yiros,18.5,"Charcoal chicken or lamb, lettuce, tomato, onion, tzatziki",true,Yiros Meat
+Yiros,Euro Yiros,18.5,Same as Charcoal + chips inside pita,true,Yiros Meat
+Yiros,Firestarter Yiros,18.5,Hot chilli tzatziki and jalapenos in pita,true,Yiros Meat
+Yiros,Fish Yiros,17.5,"Fish (crumbed or battered), lettuce, onion, tomato, tzatziki",true,Fish Preparation
+Yiros,Falafel Yiros,12.5,"Falafel, lettuce, onion, tomato, tzatziki",true,
+Yiros,Veggie Yiros,12.5,"Lettuce, onion, tomato, tzatziki",true,
+Gyros Meals,Gyros & Chips Meal Large,19,Gyros with large chips and sauce,true,Gyros Filling|Gyros Sauce
+Gyros Meals,Gyros & Chips Meal Medium,13,Gyros with medium chips and sauce,true,Gyros Filling|Gyros Sauce
+Gyros Meals,Greek Pack,19,"Gyros with Greek salad, chips, pita and sauce",true,Gyros Filling|Gyros Sauce
+Burgers,Chicken Fillet & Bacon Burger,13,,true,
+Burgers,Ham Burger,12,,true,
+Burgers,Hamburger with the Lot,16,,true,
+Burgers,Steak Burger,12,,true,
+Burgers,Steak Burger with the Lot,16,,true,
+Burgers,Chicken Schnitzel Burger,12,,true,
+Burgers,Chicken Fillet Burger,12,,true,
+Burgers,Sweet Chilli Tender Chicken Burger,11,,true,
+Burgers,Veggie Burger,10,,true,
+Burgers,Fish Burger,13,,true,
+Burgers,Beef Schnitzel Burger,12,,true,
+Hot Dogs,Plain Hot Dog,7.5,,true,
+Hot Dogs,Hot Dog with the Lot,10.9,,true,
+Rolls & Wraps,Hot Chicken Roll,11,Succulent chicken with gravy or mayo,true,Hot Chicken Roll Sauce
+Rolls & Wraps,Hot Lamb Roll,13,Lamb with gravy or tzatziki,true,Hot Lamb Roll Sauce
+Rolls & Wraps,Sweet Chilli Tender Roll,11,,true,
+Rolls & Wraps,Sweet Chilli Tender Wrap,11,"Lettuce, onion, tomato, cheese",true,
+Rolls & Wraps,Bacon and Egg Roll,10,"Egg, bacon, cheese and sauce",true,
+Schnitzels,Chicken Schnitzel,12,,true,
+Schnitzels,Chicken Parmi,13,,true,
+Schnitzels,Beef Schnitzel,12,,true,
+Schnitzels,Chicken Schnitzel + Chips & Gravy,15.5,,true,
+Schnitzels,Chicken Parmi + Chips & Gravy,17,,true,
+Schnitzels,Beef Schnitzel + Chips & Gravy,15.5,,true,
+Chips,Small Chips,6,,true,
+Chips,Medium Chips,8,,true,
+Chips,Large Chips,10,,true,
+Chips,Family Chips,12,,true,
+Chips,Small Chips & Gravy,10.5,,true,
+Chips,Medium Chips & Gravy,12.5,,true,
+Chips,Large Chips & Gravy,13.5,,true,
+Chips,Small Gravy,5,,true,
+Chips,Medium Gravy,6,,true,
+Chips,Large Gravy,7,,true,
+Hot Snacks,Dim Sim,2,,true,
+Hot Snacks,Chicken Nugget (single),1,,true,
+Hot Snacks,8 Nuggets,5,,true,
+Hot Snacks,Chicko Roll,3.5,,true,
+Hot Snacks,Potato Fritter,2,,true,
+Hot Snacks,Pineapple Fritter,2,,true,
+Hot Snacks,Corn Jack,3.5,,true,
+Hot Snacks,Sweet Chilli Tender Strip,2,,true,
+Hot Snacks,Fish Cake,3,,true,
+Hot Snacks,Prawn (single),2,,true,
+Hot Snacks,5 Prawns,8,,true,
+Hot Snacks,Falafel,2,,true,
+Hot Snacks,Calamari (single),1.5,,true,
+Hot Snacks,5 Calamari,5,,true,
+Hot Snacks,Grilled Chicken Fillet,3.5,,true,
+Hot Snacks,Seafood Stick,2,,true,
+Hot Snacks,Crumbed Sausage,2,,true,
+Hot Snacks,Spring Roll,3.5,,true,
+Hot Snacks,Dippy Dog,4,,true,
+Fish Pack,1 Pc Fish,7,,true,Fish Preparation
+Fish Pack,1 Pc Fish with Chips,13,,true,Fish Preparation
+Fish Pack,2 Pc Fish with Chips,16,,true,Fish Preparation
+Healthy Pack,Quarter Chicken and Salad,14.5,1/4 charcoal chicken + any 2 salads,true,Salad Choice 1|Salad Choice 2
+Healthy Pack,Half Chicken with Salad,16.5,1/2 charcoal chicken + any 2 salads,true,Salad Choice 1|Salad Choice 2
+Healthy Pack,2 Grilled Chicken Fillets with Salad,14.5,2 grilled chicken fillets + any 2 salads,true,Salad Choice 1|Salad Choice 2
+Salad Pack,Quarter Chicken Salad Pack,15.5,1/4 chicken + chips + 2 salads,true,Salad Choice 1|Salad Choice 2
+Salad Pack,Half Chicken Salad Pack,15.5,1/2 chicken + chips + 2 salads,true,Salad Choice 1|Salad Choice 2
+Salad Pack,2 Grilled Chicken Fillets Salad Pack,16,2 grilled fillets + chips + 2 salads,true,Salad Choice 1|Salad Choice 2
+Salad Pack,Chicken Schnitzel Salad Pack,17.5,Chicken schnitzel + chips + 2 salads,true,Salad Choice 1|Salad Choice 2
+Salad Pack,Chicken Parmi Salad Pack,18,Chicken parmi + chips + 2 salads,true,Salad Choice 1|Salad Choice 2
+Salad Pack,Beef Schnitzel Salad Pack,17.5,Beef schnitzel + chips + 2 salads,true,Salad Choice 1|Salad Choice 2
+Kids Pack,Kids Grilled Chicken Fillet,14,Grilled fillet + chips or salad + sauce or gravy + juice or water,true,Kids Side|Kids Sauce|Kids Drink
+Kids Pack,Kids 5 Nuggets Pack,12,5 nuggets + chips + tomato sauce + juice,true,
+Kids Pack,Kids Cheese Burger,15,Cheese burger + chips or salad + sauce or gravy + juice or water,true,Kids Side|Kids Sauce|Kids Drink
+Family Packs,Friends Pack,35,Whole chicken + medium chips + medium salad + small gravy,true,
+Family Packs,Family Pack,40,Whole chicken + family chips + medium salad + small gravy,true,
+Family Packs,Feast Pack,44,Whole chicken + family chips + large salad + large gravy,true,
+Family Packs,Seafood Pack,37,2 fish + 5 prawns + 5 calamari + family chips + tartare + small salad,true,
+Meat Tubs,Chicken Meat Tub Small,15,,true,
+Meat Tubs,Chicken Meat Tub Large,20,,true,
+Meat Tubs,Lamb Meat Tub Small,21,,true,
+Meat Tubs,Lamb Meat Tub Large,27,,true,
+Meat Tubs,Combo Meat Tub Small,17.5,,true,
+Meat Tubs,Combo Meat Tub Large,23.5,,true,
+Salads,Small Salad,6,,true,Salad Type
+Salads,Medium Salad,7.5,,true,Salad Type
+Salads,Large Salad,9.5,,true,Salad Type
+Salads,Medium Salad Half & Half,7.5,Two salad types in one,true,Salad Choice 1|Salad Choice 2
+Salads,Large Salad Half & Half,9.5,Two salad types in one,true,Salad Choice 1|Salad Choice 2
+Drinks,Can (375mL),3,,true,Can Flavour
+Drinks,600mL Bottle,4.5,,true,600mL Flavour
+Drinks,1.25L Bottle,5,,true,1.25L Flavour
+Drinks,Water,3.5,,true,
+Drinks,Juice,3.5,,true,
+Drinks,Powerade,4.5,,true,
+Drinks,Monster Energy,4.5,,true,
+Drinks,Mother Energy,4.5,,true,
+Drinks,Bundaberg,4.5,,true,
+Extras & Add-Ons,Small Chips + Can (side combo),8,,true,
+Extras & Add-Ons,Dipping Sauce,1.5,,true,
+Extras & Add-Ons,Extra sauce (on item),0.7,,true,
+Extras & Add-Ons,Cheese,1.2,,true,
+Extras & Add-Ons,Extra meat,4,,true,
+Extras & Add-Ons,Extra fish,7,,true,
+Extras & Add-Ons,Bacon,1,,true,
+Extras & Add-Ons,Egg,1,,true,
+Extras & Add-Ons,Beetroot,1,,true,
+Extras & Add-Ons,Jalapeños,1,,true,
+Extras & Add-Ons,Pineapple,1,,true,
+Extras & Add-Ons,Lettuce,0.7,,true,
+Extras & Add-Ons,Tomato,0.7,,true,
+Extras & Add-Ons,Onion,0.7,,true,
+Extras & Add-Ons,Tabouli,1,,true,
+Extras & Add-Ons,Extra pita,1.9,,true,
+Extras & Add-Ons,Chips (add to item),1,,true,

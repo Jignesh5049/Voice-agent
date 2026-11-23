@@ -1,0 +1,128 @@
+menuItemId,categoryId,categoryName,categoryOrder,name,description,price,isAvailable,displayOrder,modifierGroups
+item_ab_meal_combo,cat_combos,Combos,0,AB Meal Combo,Gyros + 600mL drink,23,true,0,600mL Flavour
+item_yiros_combo,cat_combos,Combos,0,Yiros Combo,Any Yiros + small chips + 600mL drink,26.99,true,1,600mL Flavour|Yiros Combo Choice
+item_burger_combo,cat_combos,Combos,0,Burger Combo,Any burger + small chips + 600mL drink,20.99,true,2,600mL Flavour|Burger Combo Choice
+item_chicken_schnitzel_combo,cat_combos,Combos,0,Chicken Schnitzel Combo,Chicken schnitzel + chips + gravy + 600mL drink,18.99,true,3,600mL Flavour
+item_whole_chicken,cat_charcoal_chicken,Charcoal Chicken,1,Whole Chicken,Ask in how many pieces to cut,20,true,0,
+item_half_chicken,cat_charcoal_chicken,Charcoal Chicken,1,Half Chicken,,11,true,1,
+item_half_chicken_chips_gravy,cat_charcoal_chicken,Charcoal Chicken,1,Half Chicken + Chips & Gravy,,15.5,true,2,
+item_quarter_chicken,cat_charcoal_chicken,Charcoal Chicken,1,Quarter Chicken,,7.5,true,3,
+item_quarter_chicken_chips_gravy,cat_charcoal_chicken,Charcoal Chicken,1,Quarter Chicken + Chips & Gravy,,12.5,true,4,
+item_charcoal_yiros,cat_yiros,Yiros,2,Charcoal Yiros,"Charcoal chicken or lamb, lettuce, tomato, onion, tzatziki",18.5,true,0,Yiros Meat
+item_euro_yiros,cat_yiros,Yiros,2,Euro Yiros,Same as Charcoal + chips inside pita,18.5,true,1,Yiros Meat
+item_firestarter_yiros,cat_yiros,Yiros,2,Firestarter Yiros,Hot chilli tzatziki and jalapenos in pita,18.5,true,2,Yiros Meat
+item_fish_yiros,cat_yiros,Yiros,2,Fish Yiros,"Fish (crumbed or battered), lettuce, onion, tomato, tzatziki",17.5,true,3,Fish Preparation
+item_falafel_yiros,cat_yiros,Yiros,2,Falafel Yiros,"Falafel, lettuce, onion, tomato, tzatziki",12.5,true,4,
+item_veggie_yiros,cat_yiros,Yiros,2,Veggie Yiros,"Lettuce, onion, tomato, tzatziki",12.5,true,5,
+item_gyros_and_chips_meal_large,cat_gyros_meals,Gyros Meals,3,Gyros & Chips Meal Large,Gyros with large chips and sauce,19,true,0,Gyros Filling|Gyros Sauce
+item_gyros_and_chips_meal_medium,cat_gyros_meals,Gyros Meals,3,Gyros & Chips Meal Medium,Gyros with medium chips and sauce,13,true,1,Gyros Filling|Gyros Sauce
+item_greek_pack,cat_gyros_meals,Gyros Meals,3,Greek Pack,"Gyros with Greek salad, chips, pita and sauce",19,true,2,Gyros Filling|Gyros Sauce
+item_chicken_fillet_bacon_burger,cat_burgers,Burgers,4,Chicken Fillet & Bacon Burger,,13,true,0,
+item_ham_burger,cat_burgers,Burgers,4,Ham Burger,,12,true,1,
+item_hamburger_with_the_lot,cat_burgers,Burgers,4,Hamburger with the Lot,,16,true,2,
+item_steak_burger,cat_burgers,Burgers,4,Steak Burger,,12,true,3,
+item_steak_burger_with_the_lot,cat_burgers,Burgers,4,Steak Burger with the Lot,,16,true,4,
+item_chicken_schnitzel_burger,cat_burgers,Burgers,4,Chicken Schnitzel Burger,,12,true,5,
+item_chicken_fillet_burger,cat_burgers,Burgers,4,Chicken Fillet Burger,,12,true,6,
+item_sweet_chilli_tender_chicken_burger,cat_burgers,Burgers,4,Sweet Chilli Tender Chicken Burger,,11,true,7,
+item_veggie_burger,cat_burgers,Burgers,4,Veggie Burger,,10,true,8,
+item_fish_burger,cat_burgers,Burgers,4,Fish Burger,,13,true,9,
+item_beef_schnitzel_burger,cat_burgers,Burgers,4,Beef Schnitzel Burger,,12,true,10,
+item_plain_hot_dog,cat_hot_dogs,Hot Dogs,5,Plain Hot Dog,,7.5,true,0,
+item_hot_dog_with_the_lot,cat_hot_dogs,Hot Dogs,5,Hot Dog with the Lot,,10.9,true,1,
+item_hot_chicken_roll,cat_rolls_wraps,Rolls & Wraps,6,Hot Chicken Roll,Succulent chicken with gravy or mayo,11,true,0,Hot Chicken Roll Sauce
+item_hot_lamb_roll,cat_rolls_wraps,Rolls & Wraps,6,Hot Lamb Roll,Lamb with gravy or tzatziki,13,true,1,Hot Lamb Roll Sauce
+item_sweet_chilli_tender_roll,cat_rolls_wraps,Rolls & Wraps,6,Sweet Chilli Tender Roll,,11,true,2,
+item_sweet_chilli_tender_wrap,cat_rolls_wraps,Rolls & Wraps,6,Sweet Chilli Tender Wrap,"Lettuce, onion, tomato, cheese",11,true,3,
+item_bacon_and_egg_roll,cat_rolls_wraps,Rolls & Wraps,6,Bacon and Egg Roll,"Egg, bacon, cheese and sauce",10,true,4,
+item_chicken_schnitzel,cat_schnitzels,Schnitzels,7,Chicken Schnitzel,,12,true,0,
+item_chicken_parmi,cat_schnitzels,Schnitzels,7,Chicken Parmi,,13,true,1,
+item_beef_schnitzel,cat_schnitzels,Schnitzels,7,Beef Schnitzel,,12,true,2,
+item_chicken_schnitzel_chips_gravy,cat_schnitzels,Schnitzels,7,Chicken Schnitzel + Chips & Gravy,,15.5,true,3,
+item_chicken_parmi_chips_gravy,cat_schnitzels,Schnitzels,7,Chicken Parmi + Chips & Gravy,,17,true,4,
+item_beef_schnitzel_chips_gravy,cat_schnitzels,Schnitzels,7,Beef Schnitzel + Chips & Gravy,,15.5,true,5,
+item_chips_small,cat_chips,Chips,8,Small Chips,,6,true,0,
+item_chips_medium,cat_chips,Chips,8,Medium Chips,,8,true,1,
+item_chips_large,cat_chips,Chips,8,Large Chips,,10,true,2,
+item_chips_family,cat_chips,Chips,8,Family Chips,,12,true,3,
+item_chips_gravy_small,cat_chips,Chips,8,Small Chips & Gravy,,10.5,true,4,
+item_chips_gravy_medium,cat_chips,Chips,8,Medium Chips & Gravy,,12.5,true,5,
+item_chips_gravy_large,cat_chips,Chips,8,Large Chips & Gravy,,13.5,true,6,
+item_gravy_small,cat_chips,Chips,8,Small Gravy,,5,true,7,
+item_gravy_medium,cat_chips,Chips,8,Medium Gravy,,6,true,8,
+item_gravy_large,cat_chips,Chips,8,Large Gravy,,7,true,9,
+item_dim_sim,cat_hot_snacks,Hot Snacks,9,Dim Sim,,2,true,0,
+item_chicken_nugget_single,cat_hot_snacks,Hot Snacks,9,Chicken Nugget (single),,1,true,1,
+item_8_nuggets,cat_hot_snacks,Hot Snacks,9,8 Nuggets,,5,true,2,
+item_chicko_roll,cat_hot_snacks,Hot Snacks,9,Chicko Roll,,3.5,true,3,
+item_potato_fritter,cat_hot_snacks,Hot Snacks,9,Potato Fritter,,2,true,4,
+item_pineapple_fritter,cat_hot_snacks,Hot Snacks,9,Pineapple Fritter,,2,true,5,
+item_corn_jack,cat_hot_snacks,Hot Snacks,9,Corn Jack,,3.5,true,6,
+item_sweet_chilli_tender_strip,cat_hot_snacks,Hot Snacks,9,Sweet Chilli Tender Strip,,2,true,7,
+item_fish_cake,cat_hot_snacks,Hot Snacks,9,Fish Cake,,3,true,8,
+item_prawn_single,cat_hot_snacks,Hot Snacks,9,Prawn (single),,2,true,9,
+item_5_prawns,cat_hot_snacks,Hot Snacks,9,5 Prawns,,8,true,10,
+item_falafel,cat_hot_snacks,Hot Snacks,9,Falafel,,2,true,11,
+item_calamari_single,cat_hot_snacks,Hot Snacks,9,Calamari (single),,1.5,true,12,
+item_5_calamari,cat_hot_snacks,Hot Snacks,9,5 Calamari,,5,true,13,
+item_grilled_chicken_fillet,cat_hot_snacks,Hot Snacks,9,Grilled Chicken Fillet,,3.5,true,14,
+item_seafood_stick,cat_hot_snacks,Hot Snacks,9,Seafood Stick,,2,true,15,
+item_crumbed_sausage,cat_hot_snacks,Hot Snacks,9,Crumbed Sausage,,2,true,16,
+item_spring_roll,cat_hot_snacks,Hot Snacks,9,Spring Roll,,3.5,true,17,
+item_dippy_dog,cat_hot_snacks,Hot Snacks,9,Dippy Dog,,4,true,18,
+item_1_pc_fish,cat_fish_pack,Fish Pack,10,1 Pc Fish,,7,true,0,Fish Preparation
+item_1_pc_fish_with_chips,cat_fish_pack,Fish Pack,10,1 Pc Fish with Chips,,13,true,1,Fish Preparation
+item_2_pc_fish_with_chips,cat_fish_pack,Fish Pack,10,2 Pc Fish with Chips,,16,true,2,Fish Preparation
+item_quarter_chicken_and_salad,cat_healthy_pack,Healthy Pack,11,Quarter Chicken and Salad,1/4 charcoal chicken + any 2 salads,14.5,true,0,Salad Choice 1|Salad Choice 2
+item_half_chicken_with_salad,cat_healthy_pack,Healthy Pack,11,Half Chicken with Salad,1/2 charcoal chicken + any 2 salads,16.5,true,1,Salad Choice 1|Salad Choice 2
+item_2_grilled_chicken_fillets_with_salad,cat_healthy_pack,Healthy Pack,11,2 Grilled Chicken Fillets with Salad,2 grilled chicken fillets + any 2 salads,14.5,true,2,Salad Choice 1|Salad Choice 2
+item_quarter_chicken_salad_pack,cat_salad_pack,Salad Pack,12,Quarter Chicken Salad Pack,1/4 chicken + chips + 2 salads,15.5,true,0,Salad Choice 1|Salad Choice 2
+item_half_chicken_salad_pack,cat_salad_pack,Salad Pack,12,Half Chicken Salad Pack,1/2 chicken + chips + 2 salads,15.5,true,1,Salad Choice 1|Salad Choice 2
+item_2_grilled_chicken_fillets_salad_pack,cat_salad_pack,Salad Pack,12,2 Grilled Chicken Fillets Salad Pack,2 grilled fillets + chips + 2 salads,16,true,2,Salad Choice 1|Salad Choice 2
+item_chicken_schnitzel_salad_pack,cat_salad_pack,Salad Pack,12,Chicken Schnitzel Salad Pack,Chicken schnitzel + chips + 2 salads,17.5,true,3,Salad Choice 1|Salad Choice 2
+item_chicken_parmi_salad_pack,cat_salad_pack,Salad Pack,12,Chicken Parmi Salad Pack,Chicken parmi + chips + 2 salads,18,true,4,Salad Choice 1|Salad Choice 2
+item_beef_schnitzel_salad_pack,cat_salad_pack,Salad Pack,12,Beef Schnitzel Salad Pack,Beef schnitzel + chips + 2 salads,17.5,true,5,Salad Choice 1|Salad Choice 2
+item_kids_grilled_chicken_fillet,cat_kids_pack,Kids Pack,13,Kids Grilled Chicken Fillet,Grilled fillet + chips or salad + sauce or gravy + juice or water,14,true,0,Kids Side|Kids Sauce|Kids Drink
+item_kids_5_nuggets_pack,cat_kids_pack,Kids Pack,13,Kids 5 Nuggets Pack,5 nuggets + chips + tomato sauce + juice,12,true,1,
+item_kids_cheese_burger,cat_kids_pack,Kids Pack,13,Kids Cheese Burger,Cheese burger + chips or salad + sauce or gravy + juice or water,15,true,2,Kids Side|Kids Sauce|Kids Drink
+item_friends_pack,cat_family_packs,Family Packs,14,Friends Pack,Whole chicken + medium chips + medium salad + small gravy,35,true,0,
+item_family_pack,cat_family_packs,Family Packs,14,Family Pack,Whole chicken + family chips + medium salad + small gravy,40,true,1,
+item_feast_pack,cat_family_packs,Family Packs,14,Feast Pack,Whole chicken + family chips + large salad + large gravy,44,true,2,
+item_seafood_pack,cat_family_packs,Family Packs,14,Seafood Pack,2 fish + 5 prawns + 5 calamari + family chips + tartare + small salad,37,true,3,
+item_chicken_meat_tub_small,cat_meat_tubs,Meat Tubs,15,Chicken Meat Tub Small,,15,true,0,
+item_chicken_meat_tub_large,cat_meat_tubs,Meat Tubs,15,Chicken Meat Tub Large,,20,true,1,
+item_lamb_meat_tub_small,cat_meat_tubs,Meat Tubs,15,Lamb Meat Tub Small,,21,true,2,
+item_lamb_meat_tub_large,cat_meat_tubs,Meat Tubs,15,Lamb Meat Tub Large,,27,true,3,
+item_combo_meat_tub_small,cat_meat_tubs,Meat Tubs,15,Combo Meat Tub Small,,17.5,true,4,
+item_combo_meat_tub_large,cat_meat_tubs,Meat Tubs,15,Combo Meat Tub Large,,23.5,true,5,
+item_small_salad,cat_salads,Salads,16,Small Salad,,6,true,0,Salad Type
+item_medium_salad,cat_salads,Salads,16,Medium Salad,,7.5,true,1,Salad Type
+item_large_salad,cat_salads,Salads,16,Large Salad,,9.5,true,2,Salad Type
+item_medium_salad_half_half,cat_salads,Salads,16,Medium Salad Half & Half,Two salad types in one,7.5,true,3,Salad Choice 1|Salad Choice 2
+item_large_salad_half_half,cat_salads,Salads,16,Large Salad Half & Half,Two salad types in one,9.5,true,4,Salad Choice 1|Salad Choice 2
+item_can_375ml,cat_drinks,Drinks,17,Can (375mL),,3,true,0,Can Flavour
+item_600ml_bottle,cat_drinks,Drinks,17,600mL Bottle,,4.5,true,1,600mL Flavour
+item_1_25l_bottle,cat_drinks,Drinks,17,1.25L Bottle,,5,true,2,1.25L Flavour
+item_water,cat_drinks,Drinks,17,Water,,3.5,true,3,
+item_juice,cat_drinks,Drinks,17,Juice,,3.5,true,4,
+item_powerade,cat_drinks,Drinks,17,Powerade,,4.5,true,5,
+item_monster_energy,cat_drinks,Drinks,17,Monster Energy,,4.5,true,6,
+item_mother_energy,cat_drinks,Drinks,17,Mother Energy,,4.5,true,7,
+item_bundaberg,cat_drinks,Drinks,17,Bundaberg,,4.5,true,8,
+item_small_chips_can_side_combo,cat_extras,Extras & Add-Ons,18,Small Chips + Can (side combo),,8,true,0,
+item_dipping_sauce,cat_extras,Extras & Add-Ons,18,Dipping Sauce,,1.5,true,1,
+item_extra_sauce_on_item,cat_extras,Extras & Add-Ons,18,Extra sauce (on item),,0.7,true,2,
+item_cheese,cat_extras,Extras & Add-Ons,18,Cheese,,1.2,true,3,
+item_extra_meat,cat_extras,Extras & Add-Ons,18,Extra meat,,4,true,4,
+item_extra_fish,cat_extras,Extras & Add-Ons,18,Extra fish,,7,true,5,
+item_bacon,cat_extras,Extras & Add-Ons,18,Bacon,,1,true,6,
+item_egg,cat_extras,Extras & Add-Ons,18,Egg,,1,true,7,
+item_beetroot,cat_extras,Extras & Add-Ons,18,Beetroot,,1,true,8,
+item_jalapenos,cat_extras,Extras & Add-Ons,18,Jalapeños,,1,true,9,
+item_pineapple,cat_extras,Extras & Add-Ons,18,Pineapple,,1,true,10,
+item_lettuce,cat_extras,Extras & Add-Ons,18,Lettuce,,0.7,true,11,
+item_tomato,cat_extras,Extras & Add-Ons,18,Tomato,,0.7,true,12,
+item_onion,cat_extras,Extras & Add-Ons,18,Onion,,0.7,true,13,
+item_tabouli,cat_extras,Extras & Add-Ons,18,Tabouli,,1,true,14,
+item_extra_pita,cat_extras,Extras & Add-Ons,18,Extra pita,,1.9,true,15,
+item_chips_add_to_item,cat_extras,Extras & Add-Ons,18,Chips (add to item),,1,true,16,
