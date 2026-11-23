@@ -1,0 +1,13 @@
+{
+  "name": "@repo/eslint",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./base": "./base.js",
+    "./next": "./next.js",
+    "./nestjs": "./nestjs.js"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}
