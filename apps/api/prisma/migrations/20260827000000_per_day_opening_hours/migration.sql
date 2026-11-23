@@ -1,0 +1,11 @@
+-- Per-day opening hours.
+--
+-- The dashboard has always modelled hours per day
+-- ([{day,open,close,isClosed}, ...]) because a takeaway trades different hours
+-- at the weekend. The API modelled a single open/close pair, and the two never
+-- met — the dashboard sent `openingHours`, the API had no such field, and the
+-- value was silently dropped.
+--
+-- opensAt/closesAt are kept as TODAY's derived hours so the MCP server and the
+-- voice agent need no changes: "we reopen at" wants one time, not seven.
+ALTER TABLE "restaurants" ADD COLUMN IF NOT EXISTS "openingHours" JSONB;

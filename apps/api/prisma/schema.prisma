@@ -1,0 +1,399 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  /// Display name for the operator profile. The dashboard has always had a
+  /// name field on that form; it had nowhere to go and was kept in browser
+  /// memory, so it reset on every refresh.
+  name         String?
+  role         String   @default("staff")
+  restaurantId String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  refreshTokens RefreshToken[]
+  restaurant   Restaurant? @relation(fields: [restaurantId], references: [id], onDelete: SetNull)
+
+  @@index([restaurantId])
+  @@map("users")
+}
+
+model OrderEvent {
+  id            String    @id @default(cuid())
+  orderId       String
+  type          EventType
+  previousValue String?
+  newValue      String?
+  actor         String?
+  metadata      String?
+  createdAt     DateTime  @default(now())
+  order         Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@map("order_events")
+}
+
+model LoyaltyAccount {
+  id             String   @id @default(cuid())
+  customerId     String   @unique
+  currentBalance Decimal  @db.Decimal(10, 2)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("loyalty_accounts")
+}
+
+model LoyaltyTransaction {
+  id         String   @id @default(cuid())
+  customerId String
+  orderId    String?
+  points     Decimal  @db.Decimal(10, 2)
+  type       String
+  reason     String
+  metadata   String?
+  createdAt  DateTime @default(now())
+
+  @@index([customerId])
+  @@index([orderId])
+  @@map("loyalty_transactions")
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String   @unique
+  email     String?  @unique
+  // SMS opt-out, set by an inbound STOP message (see SmsController).
+  // Never send to a customer with smsOptOut = true.
+  smsOptOut   Boolean   @default(false)
+  smsOptOutAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  orders    Order[]
+
+  @@map("customers")
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  READY
+  COMPLETED
+  CANCELLED
+}
+
+enum EventType {
+  ORDER_CREATED
+  STATUS_CHANGED
+  PAYMENT_STATUS_CHANGED
+  ORDER_CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum OrderSource {
+  AI
+  CASHIER
+  WEB
+  QR
+  PHONE
+}
+
+enum OrderType {
+  DINE_IN
+  TAKEAWAY
+  DELIVERY
+}
+
+enum OrderPriority {
+  NORMAL
+  HIGH
+  VIP
+}
+
+model Order {
+  id            String        @id @default(cuid())
+  orderNumber   String        @unique
+  sequenceNumber Int          @unique @default(autoincrement())
+  customerId    String?
+  customerName  String
+  customerPhone String?
+  status        OrderStatus
+  paymentStatus PaymentStatus @default(UNPAID)
+  source        OrderSource   @default(CASHIER)
+  type          OrderType
+  priority      OrderPriority @default(NORMAL)
+  estimatedPrepMinutes Int    @default(15)
+  version       Int           @default(0)
+  subtotal      Decimal       @db.Decimal(10, 2)
+  tax           Decimal       @db.Decimal(10, 2)
+  total         Decimal       @db.Decimal(10, 2)
+  notes         String?
+  // Caller-supplied dedupe token. A retried checkout — e.g. the voice agent
+  // hitting its 15s timeout after the write already committed — reuses the key
+  // and gets the original order back instead of creating a second one.
+  idempotencyKey String?      @unique
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  items         OrderItem[]
+  events        OrderEvent[]
+  printJobs     PrintJob[]
+  customer      Customer?     @relation(fields: [customerId], references: [id])
+
+  @@index([status, createdAt])
+  @@index([customerId, createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id           String              @id @default(cuid())
+  orderId      String
+  menuItemId   String
+  menuItemName String
+  unitPrice    Decimal             @db.Decimal(10, 2)
+  quantity     Int
+  totalPrice   Decimal             @db.Decimal(10, 2)
+  notes        String?
+  modifiers    OrderItemModifier[]
+  order        Order               @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@map("order_items")
+}
+
+model OrderItemModifier {
+  id              String  @id @default(cuid())
+  orderItemId     String
+  modifierId      String
+  modifierName    String
+  priceAdjustment Decimal @db.Decimal(10, 2)
+  quantity        Int
+  orderItem       OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+
+  @@index([orderItemId])
+  @@map("order_item_modifiers")
+}
+
+model Restaurant {
+  id           String     @id @default(cuid())
+  name         String
+  slug         String?    @unique
+  isAutoAccept Boolean    @default(true)
+  categories   Category[]
+  users        User[]
+  branding     RestaurantBranding?
+  /// Kitchen ticket printer. The dashboard has had these fields on its settings
+  /// form since day one, but they were only ever written to a Redis cache blob
+  /// with no columns behind them — so the config did not survive a cache flush
+  /// and nothing ever read it.
+  printerEnabled Boolean  @default(false)
+  printerIp      String?
+  printerPort    Int      @default(9100)
+  /// Matches node-thermal-printer's PrinterTypes: epson | star | tanca | daruma | brother
+  printerType    String   @default("epson")
+  /// Characters per line. 48 for 80mm paper, 32 for 58mm.
+  printerWidth   Int      @default(48)
+  /// Trading hours and status.
+  ///
+  /// These previously existed only in a Redis cache blob with a 1 hour TTL and
+  /// no columns behind them, while getSettings() returned hardcoded
+  /// isOpen: true / 09:00-22:00 on any cache miss. Closing the shop therefore
+  /// lasted until the cache expired and then silently reopened — with the voice
+  /// agent taking orders the whole time.
+  isOpen        Boolean  @default(true)
+  /// Manual override. CLOSED and TEMPORARILY_CLOSED both stop orders regardless
+  /// of the schedule; BUSY still accepts but signals longer waits.
+  currentStatus String   @default("OPEN")
+  /// Per-day schedule, matching the dashboard's OpeningHour shape exactly:
+  ///   [{ day: "Monday", open: "09:00", close: "21:00", isClosed: false }, ...]
+  ///
+  /// Per-day rather than a single pair because a takeaway genuinely trades
+  /// different hours at the weekend. The dashboard has always modelled it this
+  /// way; the API modelled one pair, and the two never met.
+  openingHours  Json?
+  /// TODAY's derived hours, "HH:mm" local. Kept so the MCP and the voice agent
+  /// keep working unchanged — "we reopen at" needs one time, not seven.
+  /// Null means unknown, which is NOT the same as open: an unknown schedule
+  /// must never be treated as 24/7.
+  opensAt       String?
+  closesAt      String?
+  /// Shown to callers when closed, e.g. "We're closed for a public holiday".
+  statusMessage String?
+  timezone      String   @default("Australia/Adelaide")
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@map("restaurants")
+}
+
+model RestaurantBranding {
+  id                 String     @id @default(cuid())
+  restaurantId       String     @unique
+  businessName       String     @default("Restaurant Portal")
+  tagline            String?
+  appTitle           String     @default("Restaurant Operations Platform")
+  logoUrl            String?
+  logoLightUrl       String?
+  logoDarkUrl        String?
+  faviconUrl         String?
+  primaryColor       String     @default("#914F59")
+  primaryDarkColor   String     @default("#542B35")
+  secondaryColor     String     @default("#D6BDA5")
+  accentColor        String     @default("#B87950")
+  backgroundColor    String     @default("#F5F0E9")
+  surfaceColor       String     @default("#FFFFFF")
+  textPrimaryColor   String     @default("#292725")
+  textSecondaryColor String     @default("#827A74")
+  borderColor        String     @default("#E5DCD2")
+  fontHeading        String     @default("Plus Jakarta Sans")
+  fontBody           String     @default("Inter")
+  loginHeadline      String?
+  loginSubtitle      String?
+  loginBannerUrl     String?
+  dashboardWelcome   String?
+  footerText         String?
+  supportEmail       String?
+  supportPhone       String?
+  address            String?
+  customDomain       String?    @unique
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+  restaurant         Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@map("restaurant_brandings")
+}
+
+enum PrintJobStatus {
+  PENDING
+  PRINTED
+  FAILED
+}
+
+/// One row per attempt to print a kitchen ticket.
+///
+/// A thermal printer is the least reliable thing in the building: unplugged,
+/// out of paper, cover open, DHCP moved its IP. Printing therefore never blocks
+/// or fails an order — it is queued, retried, and recorded here so the kitchen
+/// can SEE that a ticket did not come out instead of silently losing an order.
+model PrintJob {
+  id          String         @id @default(cuid())
+  orderId     String
+  status      PrintJobStatus @default(PENDING)
+  attempts    Int            @default(0)
+  lastError   String?
+  /// The rendered ticket, kept so a reprint reproduces the original exactly
+  /// rather than re-deriving it from an order that may since have changed.
+  payload     String
+  printedAt   DateTime?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  order       Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([orderId])
+  @@map("print_jobs")
+}
+
+/// Refresh tokens, so an access token can be short-lived and a session can
+/// still be revoked. Only a SHA-256 hash of the token is stored — a database
+/// leak must not hand out working sessions.
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  /// Set on logout or on rotation. A revoked token is kept rather than deleted
+  /// so reuse can be detected: a second presentation of an already-rotated
+  /// token means it leaked, and every session for that user is killed.
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  userAgent String?
+  ip        String?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+model Category {
+  id           String      @id @default(cuid())
+  restaurantId String?
+  name         String
+  displayOrder Int         @default(0)
+  isActive     Boolean     @default(true)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  items        MenuItem[]
+  restaurant   Restaurant? @relation(fields: [restaurantId], references: [id])
+
+  @@map("categories")
+}
+
+model MenuItem {
+  id             String                  @id @default(cuid())
+  categoryId     String
+  name           String
+  description    String?
+  price          Decimal                 @db.Decimal(10, 2)
+  imageUrl       String?
+  isAvailable    Boolean                 @default(true)
+  displayOrder   Int                     @default(0)
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+  category       Category                @relation(fields: [categoryId], references: [id])
+  modifierGroups MenuItemModifierGroup[]
+
+  @@index([categoryId])
+  @@map("menu_items")
+}
+
+model ModifierGroup {
+  id            String                  @id @default(cuid())
+  name          String
+  required      Boolean                 @default(false)
+  minSelections Int                     @default(0)
+  maxSelections Int                     @default(1)
+  displayOrder  Int                     @default(0)
+  modifiers     Modifier[]
+  menuItems     MenuItemModifierGroup[]
+
+  @@map("modifier_groups")
+}
+
+model Modifier {
+  id              String        @id @default(cuid())
+  modifierGroupId String
+  name            String
+  priceAdjustment Decimal       @db.Decimal(10, 2)
+  isAvailable     Boolean       @default(true)
+  displayOrder    Int           @default(0)
+  modifierGroup   ModifierGroup @relation(fields: [modifierGroupId], references: [id])
+
+  @@index([modifierGroupId])
+  @@map("modifiers")
+}
+
+model MenuItemModifierGroup {
+  menuItemId      String
+  modifierGroupId String
+  menuItem        MenuItem      @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  modifierGroup   ModifierGroup @relation(fields: [modifierGroupId], references: [id], onDelete: Cascade)
+
+  @@id([menuItemId, modifierGroupId])
+  @@map("menu_item_modifier_groups")
+}
