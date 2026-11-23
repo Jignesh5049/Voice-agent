@@ -1,0 +1,12 @@
+{
+  "name": "@repo/ui",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./index": "./src/index.tsx"
+  },
+  "devDependencies": {
+    "react": "^19.0.0",
+    "typescript": "^5.0.0"
+  }
+}
