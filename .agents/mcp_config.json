@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "restaurant-os": {
+      "serverUrl": "https://mcp.example.com/mcp"
+    }
+  }
+}
