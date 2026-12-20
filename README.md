@@ -5,6 +5,7 @@ White-label hospitality & AI-powered restaurant phone ordering platform monorepo
 ## Apps
 
 - **dashboard** — Next.js React dashboard for restaurant staff
+- **[mobile-admin](mobile-admin/README.md)** — Standalone bare React Native staff console for Android and iOS (separate npm install).
 - **api** — NestJS backend API. No separate "AI Tool API" — the voice agent (via `apps/mcp`) calls the same routes the dashboard does.
 - **mcp** — Model Context Protocol server exposing ordering tools to the ElevenLabs voice agent; a fully built server (auth, sessions, tools, metrics), not a placeholder. See `apps/mcp/README.md`.
 
