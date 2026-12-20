@@ -9,7 +9,7 @@ import { useStore } from '@/lib/store';
 import { useBranding } from './BrandingProvider';
 import { BrandLogo } from './BrandLogo';
 import { settingsService } from '@/services/settings';
-import { cn, DEFAULT_TIMEZONE } from '@/lib/utils';
+import { cn, DEFAULT_LOCALE, DEFAULT_TIMEZONE } from '@/lib/utils';
 import { getPageTitle } from './navigation';
 
 interface HeaderProps {
@@ -87,14 +87,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav }) => {
   const getFormattedTimeAndDate = () => {
     if (!currentTime) return { timeStr: '--:-- --', dateStr: '---' };
     try {
-      const timeStr = currentTime.toLocaleTimeString('en-AU', {
+      const timeStr = currentTime.toLocaleTimeString(DEFAULT_LOCALE, {
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
         hour12: true,
         timeZone: activeTimeZone,
       });
-      const dateStr = currentTime.toLocaleDateString('en-AU', {
+      const dateStr = currentTime.toLocaleDateString(DEFAULT_LOCALE, {
         weekday: 'short',
         day: 'numeric',
         month: 'short',
@@ -132,7 +132,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav }) => {
             aria-label="Open navigation menu"
             className="p-2 rounded-lg border border-[var(--brand-border)] bg-[var(--brand-surface)] text-[var(--brand-text)] hover:bg-[var(--brand-bg)] lg:hidden cursor-pointer"
           >
-            <Menu className="h-4 w-4" />
+            <Menu className="h-4 w-4 stroke-[1.5]" />
           </button>
         )}
 
@@ -141,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav }) => {
         </div>
 
         <div className="hidden lg:flex items-center gap-3 min-w-0">
-          <h1 className="font-heading text-base font-semibold text-[var(--brand-text)] tracking-tight truncate">
+          <h1 className="font-heading text-base font-medium text-[var(--brand-text)] truncate">
             {pageTitle}
           </h1>
         </div>
@@ -155,7 +155,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav }) => {
           disabled={!statusKnown || toggleOpenMutation.isPending}
           title={statusKnown ? 'Click to toggle store open or closed' : 'Loading store status'}
           className={cn(
-            'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-medium transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed',
+            'inline-flex items-center gap-2 h-8 px-3 rounded-lg border text-xs font-medium transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed',
             !statusKnown
               ? 'bg-[var(--brand-bg)] border-[var(--brand-border)] text-[var(--brand-text-muted)]'
               : isOpen
@@ -181,7 +181,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav }) => {
           <span className="text-xs font-medium text-[var(--brand-text)] leading-tight font-mono tabular-nums">
             {timeStr}
           </span>
-          <span className="text-[10px] text-[var(--brand-text-muted)] leading-tight mt-0.5">{dateStr}</span>
+          <span className="text-xs text-[var(--brand-text-muted)] leading-tight mt-0.5">{dateStr}</span>
         </div>
 
         <span className="hidden sm:block h-5 w-px bg-[var(--brand-border)]" aria-hidden="true" />
@@ -197,7 +197,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav }) => {
               showNotifDropdown && 'bg-[var(--brand-bg)] text-[var(--brand-text)]',
             )}
           >
-            <Bell className="h-4 w-4" />
+            <Bell className="h-4 w-4 stroke-[1.5]" />
             {unreadNotifications.length > 0 && (
               <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-[var(--brand-primary)] ring-2 ring-[var(--brand-surface)]" />
             )}
@@ -205,13 +205,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav }) => {
 
           {showNotifDropdown && (
             <div className="absolute right-0 mt-2 w-80 bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] shadow-[var(--shadow-elevated)] overflow-hidden z-30 animate-fade-in">
-              <div className="px-4 py-2.5 border-b border-[var(--brand-border)] flex items-center justify-between bg-[var(--brand-bg)]/50">
-                <span className="text-xs font-semibold text-[var(--brand-text)]">Notifications</span>
+              <div className="px-4 py-3 border-b border-[var(--brand-border)] flex items-center justify-between bg-[var(--brand-bg)]/50">
+                <span className="text-xs font-medium text-[var(--brand-text)]">Notifications</span>
                 {unreadNotifications.length > 0 && (
                   <button
                     type="button"
                     onClick={() => markAllNotificationsRead()}
-                    className="text-[11px] font-medium text-[var(--brand-primary)] hover:underline cursor-pointer"
+                    className="text-xs font-medium text-[var(--brand-primary)] hover:underline cursor-pointer"
                   >
                     Mark all read
                   </button>
@@ -220,7 +220,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav }) => {
 
               <div className="max-h-64 overflow-y-auto divide-y divide-[var(--brand-border)]">
                 {notifications.length === 0 ? (
-                  <div className="p-5 text-center text-xs text-[var(--brand-text-muted)]">
+                  <div className="p-6 text-center text-xs text-[var(--brand-text-muted)]">
                     No notifications
                   </div>
                 ) : (
@@ -228,7 +228,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav }) => {
                     <div
                       key={notif.id}
                       className={cn(
-                        'p-3 flex items-start gap-2.5 hover:bg-[var(--brand-bg)]/45 transition-colors',
+                        'p-3 flex items-start gap-2 hover:bg-[var(--brand-bg)]/45 transition-colors',
                         !notif.read && 'bg-[color-mix(in_srgb,var(--brand-primary)_6%,transparent)]',
                       )}
                     >
@@ -236,7 +236,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav }) => {
                         <p className="text-xs text-[var(--brand-text)] font-medium leading-relaxed">
                           {notif.message}
                         </p>
-                        <span className="text-[10px] text-[var(--brand-text-muted)] block mt-1 tabular-nums">
+                        <span className="text-xs text-[var(--brand-text-muted)] block mt-1 tabular-nums">
                           {timeStr}
                         </span>
                       </div>
@@ -247,7 +247,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav }) => {
                         aria-label="Dismiss notification"
                         className="p-1 text-[var(--brand-text-muted)] hover:text-[var(--status-danger)] rounded cursor-pointer"
                       >
-                        <X className="h-3.5 w-3.5" />
+                        <X className="h-4 w-4 stroke-[1.5]" />
                       </button>
                     </div>
                   ))
@@ -263,17 +263,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav }) => {
             type="button"
             onClick={() => setShowProfileDropdown(!showProfileDropdown)}
             aria-label="Account menu"
-            className="h-8 w-8 rounded-full bg-[var(--brand-primary-dark)] text-[var(--brand-on-dark)] font-semibold text-xs flex items-center justify-center border border-[var(--brand-border)] hover:opacity-90 transition-opacity cursor-pointer"
+            className="h-8 w-8 rounded-lg bg-[var(--brand-primary-dark)] text-[var(--brand-on-dark)] font-medium text-xs flex items-center justify-center border border-[var(--brand-border)] hover:opacity-90 transition-opacity cursor-pointer"
           >
             {initials}
           </button>
 
           {showProfileDropdown && (
-            <div className="absolute right-0 mt-2 w-52 bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] shadow-[var(--shadow-elevated)] py-1 overflow-hidden z-30 animate-fade-in">
-              <div className="px-4 py-2.5 border-b border-[var(--brand-border)] bg-[var(--brand-bg)]/45">
-                <p className="text-xs font-semibold text-[var(--brand-text)] truncate">{userName}</p>
+            <div className="absolute right-0 mt-2 w-56 bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] shadow-[var(--shadow-elevated)] py-1 overflow-hidden z-30 animate-fade-in">
+              <div className="px-4 py-3 border-b border-[var(--brand-border)] bg-[var(--brand-bg)]/45">
+                <p className="text-xs font-medium text-[var(--brand-text)] truncate">{userName}</p>
                 {currentUser?.email && (
-                  <p className="text-[11px] text-[var(--brand-text-muted)] truncate">{currentUser.email}</p>
+                  <p className="text-xs text-[var(--brand-text-muted)] truncate mt-0.5">{currentUser.email}</p>
                 )}
               </div>
               <Link
@@ -281,15 +281,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileNav }) => {
                 onClick={() => setShowProfileDropdown(false)}
                 className="w-full text-left px-4 py-2 text-xs text-[var(--brand-text)] hover:bg-[var(--brand-bg)] flex items-center gap-2 transition-colors"
               >
-                <Settings className="h-3.5 w-3.5 text-[var(--brand-text-muted)]" />
-                Settings &amp; branding
+                <Settings className="h-4 w-4 stroke-[1.5] text-[var(--brand-text-muted)]" />
+                Settings
               </Link>
               <button
                 type="button"
                 onClick={() => logout()}
                 className="w-full text-left px-4 py-2 text-xs text-[var(--status-danger)] hover:bg-[var(--status-danger-bg)] flex items-center gap-2 border-t border-[var(--brand-border)] cursor-pointer transition-colors"
               >
-                <LogOut className="h-3.5 w-3.5" />
+                <LogOut className="h-4 w-4 stroke-[1.5]" />
                 Sign out
               </button>
             </div>
