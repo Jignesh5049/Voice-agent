@@ -160,6 +160,8 @@ export function createApi(
       if (token) await send('/auth/logout', 'POST', { refreshToken: token });
     },
     get: <T>(path: string) => authenticated<T>(path),
+    post: <T>(path: string, body: object) =>
+      authenticated<T>(path, 'POST', body),
     patch: <T>(path: string, body: object) =>
       authenticated<T>(path, 'PATCH', body),
   };
@@ -184,6 +186,7 @@ export type Order = {
   createdAt: string;
   version: number;
   customerName: string;
+  customerPhone?: string | null;
   notes?: string | null;
   items?: {
     id: string;
@@ -206,13 +209,88 @@ export type MenuItem = {
 };
 export type Category = { id: string; name: string; items: MenuItem[] };
 export type Summary = {
+  generatedAt?: string;
+  timeZone?: string;
+  range?: { from: string; to: string };
   stats: {
     todayRevenue: number;
     todayOrders: number;
     activeOrders: number;
     averageOrderValue: number;
+    todayRevenueDiff?: number | null;
+    todayOrdersDiff?: number | null;
+    averageOrderValueDiff?: number | null;
   };
-  periodStats: { revenue: number; orders: number; averageOrderValue: number };
+  periodStats: {
+    revenue: number;
+    orders: number;
+    averageOrderValue: number;
+    revenueDiff?: number | null;
+    ordersDiff?: number | null;
+    averageOrderValueDiff?: number | null;
+  };
+  revenueTrend?: { date: string; revenue: number; orders: number }[];
+  topItems?: {
+    name: string;
+    salesCount: number;
+    revenue: number;
+    category: string;
+  }[];
+  categorySales?: { name: string; value: number; revenue: number }[];
+  peakHours?: { hour: string; orders: number }[];
+};
+export type OpeningHour = {
+  day: string;
+  open: string;
+  close: string;
+  isClosed: boolean;
+};
+export type StoreStatus = 'OPEN' | 'CLOSED' | 'BUSY' | 'TEMPORARILY_CLOSED';
+export type StoreSettings = {
+  restaurantId?: string;
+  name?: string;
+  isOpen?: boolean;
+  acceptingOrders?: boolean;
+  currentStatus?: StoreStatus;
+  openingHours?: OpeningHour[];
+  opensAt?: string | null;
+  closesAt?: string | null;
+  withinTradingHours?: boolean | null;
+  localTime?: string;
+  timezone?: string;
+  isAutoAccept?: boolean;
+  message?: string;
+  printerEnabled?: boolean;
+  printerIp?: string | null;
+  printerPort?: number;
+  printerType?: string;
+  printerWidth?: number;
+};
+export type UpdateSettingsPayload = {
+  name?: string;
+  timezone?: string;
+  isAutoAccept?: boolean;
+  isOpen?: boolean;
+  currentStatus?: StoreStatus;
+  openingHours?: OpeningHour[];
+  message?: string;
+  printerEnabled?: boolean;
+  printerIp?: string | null;
+  printerPort?: number;
+  printerType?: string;
+  printerWidth?: number;
+};
+export type FailedPrintJob = {
+  id: string;
+  orderId: string;
+  attempts: number;
+  lastError: string | null;
+  createdAt: string;
+  order?: { orderNumber: string; customerName: string; createdAt: string };
+};
+export type PrinterTestResult = {
+  ok: boolean;
+  error?: string;
 };
 export type Customer = {
   name: string | null;
