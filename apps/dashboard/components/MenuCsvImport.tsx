@@ -3,11 +3,12 @@
 import React, { useState } from 'react';
 import { menuService, type ImportPlan } from '@/services/menu';
 import { toast } from '@/hooks/use-toast';
+import { formatPrice } from '@/lib/utils';
 
 const SAMPLE = `category,name,price,description,available,imageUrl
-Signature Plates,Herb Roasted Half Chicken,18.50,Marinated half chicken with house jus and seasonal greens,true,
-Sandwiches,Grilled Chicken Brioche,14.00,Free-range breast with herb aioli and crisp lettuce,true,
-Sides,Sea Salt Chips,5.00,Crispy hand-cut potatoes,true,`;
+Starters & Tandoor,Paneer Tikka,280.00,Cottage cheese marinated in spiced hung curd and roasted in clay tandoor,true,
+Non-Veg Main Course,Butter Chicken (Murgh Makhani),380.00,Tandoor-roasted chicken simmered in creamy tomato butter gravy,true,
+Indian Breads (Tandoor),Garlic Naan,80.00,Soft tandoori flatbread brushed with roasted garlic butter,true,`;
 
 interface Props {
   onImported?: () => void;
@@ -199,7 +200,7 @@ export function MenuCsvImport({ onImported }: Props) {
                       )}
                     </td>
                     <td className="p-2.5 font-medium text-[var(--brand-text)]">{r.name}</td>
-                    <td className="p-2.5 tabular-nums">${r.price.toFixed(2)}</td>
+                    <td className="p-2.5 tabular-nums">{formatPrice(r.price)}</td>
                     <td className="p-2.5 text-[var(--brand-text-muted)]">{r.changes.join(', ')}</td>
                   </tr>
                 ))}
