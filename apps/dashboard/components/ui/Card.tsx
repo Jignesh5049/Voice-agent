@@ -15,7 +15,7 @@ export const Card: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className
 
 export const CardHeader: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className, children, ...props }) => (
   <div
-    className={cn('px-5 py-4 border-b border-[var(--brand-border)] flex items-center justify-between gap-4', className)}
+    className={cn('px-6 py-4 border-b border-[var(--brand-border)] flex items-center justify-between gap-4', className)}
     {...props}
   >
     {children}
@@ -23,7 +23,7 @@ export const CardHeader: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ cla
 );
 
 export const CardTitle: React.FC<React.HTMLAttributes<HTMLHeadingElement>> = ({ className, children, ...props }) => (
-  <h3 className={cn('font-heading text-sm font-semibold text-[var(--brand-text)] tracking-tight', className)} {...props}>
+  <h3 className={cn('font-heading text-sm font-medium text-[var(--brand-text)]', className)} {...props}>
     {children}
   </h3>
 );
@@ -33,13 +33,13 @@ export const CardDescription: React.FC<React.HTMLAttributes<HTMLParagraphElement
   children,
   ...props
 }) => (
-  <p className={cn('text-xs text-[var(--brand-text-muted)] mt-0.5', className)} {...props}>
+  <p className={cn('text-xs text-[var(--brand-text-muted)] mt-1', className)} {...props}>
     {children}
   </p>
 );
 
 export const CardContent: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className, children, ...props }) => (
-  <div className={cn('p-5', className)} {...props}>
+  <div className={cn('p-6', className)} {...props}>
     {children}
   </div>
 );

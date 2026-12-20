@@ -36,7 +36,7 @@ export const BottomNav: React.FC = () => {
               key={item.href}
               href={item.href}
               className={cn(
-                'group relative flex flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-[10px] font-medium transition-colors',
+                'group relative flex flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-[11px] font-medium transition-colors',
                 isActive
                   ? 'bg-[color-mix(in_srgb,var(--brand-primary)_10%,transparent)] text-[var(--brand-primary-dark)]'
                   : 'text-[var(--brand-text-muted)] hover:bg-[var(--brand-bg)] hover:text-[var(--brand-text)]',
@@ -50,7 +50,7 @@ export const BottomNav: React.FC = () => {
               )}
               <Icon
                 className={cn(
-                  'h-4 w-4 shrink-0 stroke-[1.75] transition-colors',
+                  'h-4 w-4 shrink-0 stroke-[1.5] transition-colors',
                   isActive
                     ? 'text-[var(--brand-primary)]'
                     : 'text-[var(--brand-text-muted)] group-hover:text-[var(--brand-text)]',
@@ -59,7 +59,7 @@ export const BottomNav: React.FC = () => {
               <span className="w-full truncate text-center leading-none">{item.label}</span>
 
               {item.badge !== undefined && item.badge > 0 && (
-                <span className="absolute right-1.5 top-1 min-w-4 rounded-full bg-[var(--brand-primary)] px-1 py-0.5 text-[9px] font-semibold leading-none text-[var(--brand-on-primary)] tabular-nums text-center">
+                <span className="absolute right-1.5 top-1 min-w-4 rounded-full bg-[var(--brand-primary)] px-1 py-0.5 text-[10px] font-mono font-medium leading-none text-[var(--brand-on-primary)] tabular-nums text-center">
                   {item.badge}
                 </span>
               )}

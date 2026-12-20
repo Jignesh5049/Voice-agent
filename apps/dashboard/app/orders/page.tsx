@@ -300,8 +300,8 @@ export default function OrdersPage() {
         });
       }}
       className={cn(
-        'font-medium rounded-md border transition-colors cursor-pointer',
-        compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-2 py-1 text-[11px]',
+        'font-medium rounded-md border transition-colors cursor-pointer text-xs',
+        compact ? 'px-2 py-0.5' : 'px-2 py-1',
         order.paymentStatus === 'Paid'
           ? 'bg-[var(--status-success-bg)] text-[var(--status-success)] border-[var(--status-success-border)]'
           : 'bg-[var(--status-danger-bg)] text-[var(--status-danger)] border-[var(--status-danger-border)]',
@@ -317,11 +317,11 @@ export default function OrdersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="font-heading text-xl font-semibold tracking-tight text-[var(--brand-text)]">
-            Order center
+          <h2 className="font-heading text-2xl font-medium text-[var(--brand-text)]">
+            Live tickets
           </h2>
-          <p className="text-xs text-[var(--brand-text-muted)] mt-0.5">
-            Track live tickets, kitchen progression, and payment status ({tzLabel} trading day).
+          <p className="text-xs text-[var(--brand-text-muted)] mt-1">
+            Live tickets, kitchen progression, and payment status ({tzLabel})
           </p>
         </div>
 
@@ -341,13 +341,13 @@ export default function OrdersPage() {
                 type="button"
                 onClick={() => setViewMode(mode.id)}
                 className={cn(
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer',
+                  'flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer',
                   active
                     ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
                     : 'text-[var(--brand-text-muted)] hover:text-[var(--brand-text)]',
                 )}
               >
-                <Icon className="h-3.5 w-3.5" />
+                <Icon className="h-4 w-4 stroke-[1.5]" />
                 <span>{mode.label}</span>
               </button>
             );
@@ -356,18 +356,18 @@ export default function OrdersPage() {
       </div>
 
       {/* Filter Toolbar */}
-      <div className="flex flex-col xl:flex-row gap-2.5 bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-xl p-3 shadow-[var(--shadow-card)] shrink-0 items-stretch xl:items-center">
+      <div className="flex flex-col xl:flex-row gap-3 bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-xl p-3 shadow-[var(--shadow-card)] shrink-0 items-stretch xl:items-center">
         <div className="relative flex-1 min-w-0">
-          <Search className="absolute inset-y-0 left-3 my-auto h-3.5 w-3.5 text-[var(--brand-text-muted)]" />
+          <Search className="absolute inset-y-0 left-3 my-auto h-4 w-4 stroke-[1.5] text-[var(--brand-text-muted)]" />
           <input
             type="text"
-            placeholder="Search order #, customer, phone, or item"
+            placeholder="Search orders"
             value={searchTerm}
             onChange={(e) => {
               setSearchTerm(e.target.value);
               setCurrentPage(1);
             }}
-            className="w-full pl-9 pr-3 py-2 text-xs bg-[var(--brand-bg)]/55 border border-[var(--brand-border)] rounded-lg text-[var(--brand-text)] placeholder:text-[var(--brand-text-muted)] focus:bg-[var(--brand-surface)] transition-colors"
+            className="w-full h-9 pl-9 pr-3 text-sm bg-[var(--brand-bg)]/55 border border-[var(--brand-border)] rounded-lg text-[var(--brand-text)] placeholder:text-[var(--brand-text-muted)] focus:bg-[var(--brand-surface)] transition-colors"
           />
         </div>
 
@@ -381,7 +381,7 @@ export default function OrdersPage() {
                 setCurrentPage(1);
               }}
               className={cn(
-                'px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer',
+                'px-3 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer',
                 statusFilter === status
                   ? 'bg-[var(--brand-surface)] text-[var(--brand-primary-dark)] border border-[var(--brand-border)] shadow-xs'
                   : 'text-[var(--brand-text-muted)] hover:text-[var(--brand-text)]',
@@ -444,7 +444,7 @@ export default function OrdersPage() {
           <EmptyState
             icon={ShoppingBag}
             title="No matching orders"
-            description="Adjust your search query, status tab, or time window to see orders."
+            description="Adjust your search query, status tab, or time window to see orders"
           />
         </div>
       ) : (
@@ -461,31 +461,31 @@ export default function OrdersPage() {
                       <div
                         key={order.id}
                         onClick={() => handleOpenDrawer(order)}
-                        className="bg-[var(--brand-surface)] border border-[var(--brand-border)] hover:border-[var(--brand-secondary)] rounded-xl p-4 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elevated)] transition-all cursor-pointer flex flex-col justify-between"
+                        className="bg-[var(--brand-surface)] border border-[var(--brand-border)] hover:border-[var(--brand-primary)]/40 rounded-xl p-4 shadow-[var(--shadow-card)] transition-colors cursor-pointer flex flex-col justify-between"
                       >
                         <div className="space-y-3">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono font-semibold text-xs text-[var(--brand-primary-dark)] tabular-nums">
+                            <span className="font-mono font-medium text-xs text-[var(--brand-primary-dark)] tabular-nums">
                               {order.orderNumber}
                             </span>
-                            <span className="text-[11px] text-[var(--brand-text-muted)] flex items-center gap-1 tabular-nums">
-                              <Clock className="h-3 w-3" /> {formatTime(order.createdAt, timeZone)}
+                            <span className="text-xs text-[var(--brand-text-muted)] flex items-center gap-1 tabular-nums">
+                              <Clock className="h-3.5 w-3.5 stroke-[1.5]" /> {formatTime(order.createdAt, timeZone)}
                             </span>
                           </div>
 
                           <div>
-                            <h4 className="font-semibold text-xs text-[var(--brand-text)] truncate">
+                            <h4 className="font-medium text-sm text-[var(--brand-text)] truncate">
                               {order.customerName}
                             </h4>
                             {order.customerPhone && (
-                              <p className="text-[11px] text-[var(--brand-text-muted)] flex items-center gap-1 mt-0.5 font-mono">
-                                <Phone className="h-3 w-3" /> {order.customerPhone}
+                              <p className="text-xs text-[var(--brand-text-muted)] flex items-center gap-1 mt-1 font-mono">
+                                <Phone className="h-3.5 w-3.5 stroke-[1.5]" /> {order.customerPhone}
                               </p>
                             )}
                           </div>
 
-                          <div className="py-2.5 border-y border-dashed border-[var(--brand-border)]">
-                            <div className="text-[11px] font-medium text-[var(--brand-text-muted)] mb-1.5">
+                          <div className="py-3 border-y border-dashed border-[var(--brand-border)]">
+                            <div className="text-xs font-medium text-[var(--brand-text-muted)] mb-2">
                               Items ({itemsCount})
                             </div>
                             <div className="space-y-1">
@@ -503,7 +503,7 @@ export default function OrdersPage() {
                                 </div>
                               ))}
                               {order.items.length > 3 && (
-                                <div className="text-[11px] text-[var(--brand-primary)] font-medium">
+                                <div className="text-xs text-[var(--brand-primary)] font-medium">
                                   +{order.items.length - 3} more items
                                 </div>
                               )}
@@ -511,8 +511,8 @@ export default function OrdersPage() {
                           </div>
 
                           {order.specialNotes && (
-                            <div className="flex gap-1.5 p-2 bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] rounded-lg text-[11px] text-[var(--status-warning)]">
-                              <FileText className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                            <div className="flex gap-2 p-2 bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] rounded-lg text-xs text-[var(--status-warning)]">
+                              <FileText className="h-4 w-4 stroke-[1.5] shrink-0 mt-0.5" />
                               <span className="truncate">{order.specialNotes}</span>
                             </div>
                           )}
@@ -520,14 +520,14 @@ export default function OrdersPage() {
 
                         <div className="mt-4 pt-3 border-t border-[var(--brand-border)]">
                           <div className="flex items-center justify-between mb-3">
-                            <span className="text-[11px] text-[var(--brand-text-muted)]">Total</span>
-                            <span className="font-heading font-semibold text-sm text-[var(--brand-text)] tabular-nums">
+                            <span className="text-xs text-[var(--brand-text-muted)]">Total</span>
+                            <span className="font-heading font-medium text-sm text-[var(--brand-text)] tabular-nums">
                               {formatPrice(order.total)}
                             </span>
                           </div>
 
                           <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex items-center gap-2">
                               <StatusBadge status={order.type} />
                               {renderPaymentButton(order)}
                             </div>
@@ -542,7 +542,7 @@ export default function OrdersPage() {
                                   status: e.target.value as OrderStatus,
                                 });
                               }}
-                              className="bg-[var(--brand-bg)]/60 border border-[var(--brand-border)] hover:border-[var(--brand-primary)] text-[var(--brand-text)] text-[11px] font-medium rounded-lg px-2.5 py-1 cursor-pointer transition-colors shrink-0"
+                              className="bg-[var(--brand-bg)]/60 border border-[var(--brand-border)] hover:border-[var(--brand-primary)] text-[var(--brand-text)] text-xs font-medium rounded-lg px-2 py-1 cursor-pointer transition-colors shrink-0"
                             >
                               <option value="Received">Received</option>
                               <option value="In Kitchen">In Kitchen</option>
@@ -616,15 +616,15 @@ export default function OrdersPage() {
                     className="flex flex-col bg-[var(--brand-surface)]/70 border border-[var(--brand-border)] rounded-xl p-3 h-full overflow-hidden"
                   >
                     <div className="flex items-center justify-between pb-3 border-b border-[var(--brand-border)] mb-3 shrink-0">
-                      <span className={cn('px-2.5 py-1 rounded-md text-xs font-medium border', col.badge)}>
+                      <span className={cn('px-2 py-1 rounded-md text-xs font-medium border', col.badge)}>
                         {col.title}
                       </span>
-                      <span className="text-xs font-semibold text-[var(--brand-text-muted)] bg-[var(--brand-bg)] px-2 py-0.5 rounded-full border border-[var(--brand-border)] tabular-nums">
+                      <span className="text-xs font-mono font-medium text-[var(--brand-text-muted)] tabular-nums">
                         {colOrders.length}
                       </span>
                     </div>
 
-                    <div className="flex-1 overflow-y-auto space-y-2.5 pr-0.5">
+                    <div className="flex-1 overflow-y-auto space-y-3 pr-1">
                       {colOrders.length === 0 ? (
                         <div className="text-center py-10 text-xs text-[var(--brand-text-muted)] border border-dashed border-[var(--brand-border)] rounded-lg">
                           Drop orders here
@@ -639,24 +639,24 @@ export default function OrdersPage() {
                               e.dataTransfer.effectAllowed = 'move';
                             }}
                             onClick={() => handleOpenDrawer(order)}
-                            className="bg-[var(--brand-surface)] border border-[var(--brand-border)] hover:border-[var(--brand-primary)] rounded-xl p-3.5 shadow-[var(--shadow-card)] transition-colors cursor-grab active:cursor-grabbing space-y-2.5"
+                            className="bg-[var(--brand-surface)] border border-[var(--brand-border)] hover:border-[var(--brand-primary)]/40 rounded-xl p-4 shadow-[var(--shadow-card)] transition-colors cursor-grab active:cursor-grabbing space-y-3"
                           >
                             <div className="flex items-center justify-between">
-                              <span className="font-mono font-semibold text-xs text-[var(--brand-primary-dark)] tabular-nums">
+                              <span className="font-mono font-medium text-xs text-[var(--brand-primary-dark)] tabular-nums">
                                 {order.orderNumber}
                               </span>
-                              <span className="text-[11px] text-[var(--brand-text-muted)] flex items-center gap-1 tabular-nums">
-                                <Clock className="h-3 w-3" /> {formatTime(order.createdAt, timeZone)}
+                              <span className="text-xs text-[var(--brand-text-muted)] flex items-center gap-1 tabular-nums">
+                                <Clock className="h-3.5 w-3.5 stroke-[1.5]" /> {formatTime(order.createdAt, timeZone)}
                               </span>
                             </div>
                             <div>
-                              <h5 className="font-semibold text-xs text-[var(--brand-text)] truncate">
+                              <h5 className="font-medium text-sm text-[var(--brand-text)] truncate">
                                 {order.customerName}
                               </h5>
-                              <div className="text-[11px] text-[var(--brand-text-muted)] mt-1.5 flex items-center justify-between gap-2">
+                              <div className="text-xs text-[var(--brand-text-muted)] mt-2 flex items-center justify-between gap-2">
                                 <span>{order.type}</span>
                                 {renderPaymentButton(order, true)}
-                                <span className="font-semibold text-[var(--brand-text)] tabular-nums">
+                                <span className="font-medium text-[var(--brand-text)] tabular-nums">
                                   {formatPrice(order.total)}
                                 </span>
                               </div>
@@ -668,7 +668,7 @@ export default function OrdersPage() {
                                   e.stopPropagation();
                                   handleStatusTransition(order.id, order.status);
                                 }}
-                                className="w-full py-1.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-dark)] text-[var(--brand-on-primary)] rounded-lg text-[11px] font-medium transition-colors cursor-pointer"
+                                className="w-full h-8 bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-dark)] text-[var(--brand-on-primary)] rounded-lg text-xs font-medium transition-colors cursor-pointer"
                               >
                                 {order.status === 'Received'
                                   ? 'Move to kitchen'
@@ -712,7 +712,7 @@ export default function OrdersPage() {
                         onClick={() => handleOpenDrawer(order)}
                         className="hover:bg-[var(--brand-bg)]/45 cursor-pointer transition-colors"
                       >
-                        <td className="py-3 px-4 font-mono font-semibold text-[var(--brand-primary-dark)] tabular-nums">
+                        <td className="py-3 px-4 font-mono font-medium text-[var(--brand-primary-dark)] tabular-nums">
                           {order.orderNumber}
                         </td>
                         <td className="py-3 px-4 text-[var(--brand-text-muted)] tabular-nums">
@@ -721,7 +721,7 @@ export default function OrdersPage() {
                         <td className="py-3 px-4">
                           <div className="font-medium text-[var(--brand-text)]">{order.customerName}</div>
                           {order.customerPhone && (
-                            <div className="text-[11px] text-[var(--brand-text-muted)] font-mono">
+                            <div className="text-xs text-[var(--brand-text-muted)] font-mono">
                               {order.customerPhone}
                             </div>
                           )}
@@ -732,7 +732,7 @@ export default function OrdersPage() {
                         <td className="py-3 px-4 text-[var(--brand-text-muted)] max-w-[200px] truncate">
                           {order.items.map((i) => `${i.name} (×${i.quantity})`).join(', ')}
                         </td>
-                        <td className="py-3 px-4 font-semibold text-[var(--brand-text)] text-right tabular-nums">
+                        <td className="py-3 px-4 font-medium text-[var(--brand-text)] text-right tabular-nums">
                           {formatPrice(order.total)}
                         </td>
                         <td className="py-3 px-4">{renderPaymentButton(order)}</td>
@@ -747,7 +747,7 @@ export default function OrdersPage() {
                                 status: e.target.value as OrderStatus,
                               });
                             }}
-                            className="bg-[var(--brand-bg)]/60 border border-[var(--brand-border)] hover:border-[var(--brand-primary)] text-[var(--brand-text)] text-[11px] font-medium rounded-lg px-2 py-1 cursor-pointer transition-colors"
+                            className="bg-[var(--brand-bg)]/60 border border-[var(--brand-border)] hover:border-[var(--brand-primary)] text-[var(--brand-text)] text-xs font-medium rounded-lg px-2 py-1 cursor-pointer transition-colors"
                           >
                             <option value="Received">Received</option>
                             <option value="In Kitchen">In Kitchen</option>
@@ -760,7 +760,7 @@ export default function OrdersPage() {
                           <button
                             type="button"
                             onClick={(e) => triggerCancelDialog(order.id, e)}
-                            className="px-2.5 py-1 text-[11px] font-medium text-[var(--brand-text-muted)] hover:text-[var(--status-danger)] transition-colors cursor-pointer"
+                            className="px-2 py-1 text-xs font-medium text-[var(--brand-text-muted)] hover:text-[var(--status-danger)] transition-colors cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -794,9 +794,9 @@ export default function OrdersPage() {
                 type="button"
                 disabled={reprintingOrderId === selectedOrder.id}
                 onClick={() => handlePrintReceipt(selectedOrder)}
-                className="px-3.5 py-2 border border-[var(--brand-border)] bg-[var(--brand-surface)] rounded-lg text-xs font-medium text-[var(--brand-text)] hover:bg-[var(--brand-bg)] transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="h-9 px-3 border border-[var(--brand-border)] bg-[var(--brand-surface)] rounded-lg text-xs font-medium text-[var(--brand-text)] hover:bg-[var(--brand-bg)] transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
-                <Printer className="h-3.5 w-3.5 text-[var(--brand-text-muted)]" />
+                <Printer className="h-4 w-4 stroke-[1.5] text-[var(--brand-text-muted)]" />
                 {reprintingOrderId === selectedOrder.id ? 'Queuing…' : 'Print'}
               </button>
 
@@ -809,7 +809,7 @@ export default function OrdersPage() {
                   })
                 }
                 className={cn(
-                  'flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition-colors border cursor-pointer',
+                  'flex-1 h-9 px-3 rounded-lg text-xs font-medium transition-colors border cursor-pointer',
                   selectedOrder.paymentStatus === 'Paid'
                     ? 'bg-[var(--status-success-bg)] text-[var(--status-success)] border-[var(--status-success-border)]'
                     : 'bg-[var(--status-danger)] text-white border-[var(--status-danger)] hover:opacity-90',
@@ -826,7 +826,7 @@ export default function OrdersPage() {
                     status: e.target.value as OrderStatus,
                   });
                 }}
-                className="flex-1 py-2 px-3 border border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)] rounded-lg text-xs font-medium cursor-pointer transition-colors"
+                className="flex-1 h-9 px-3 border border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)] rounded-lg text-xs font-medium cursor-pointer transition-colors"
               >
                 <option value="Received" className="bg-[var(--brand-surface)] text-[var(--brand-text)]">
                   Stage: Received
@@ -852,21 +852,21 @@ export default function OrdersPage() {
           <div className="space-y-6">
             <div className="flex justify-between items-center bg-[var(--brand-bg)]/70 border border-[var(--brand-border)] p-4 rounded-xl">
               <div>
-                <p className="text-[11px] text-[var(--brand-text-muted)]">Registered</p>
-                <p className="text-xs font-semibold text-[var(--brand-text)] mt-0.5 tabular-nums">
+                <p className="text-xs text-[var(--brand-text-muted)]">Registered</p>
+                <p className="text-xs font-medium text-[var(--brand-text)] mt-1 tabular-nums">
                   {formatDate(selectedOrder.createdAt, timeZone)} ·{' '}
                   {formatTime(selectedOrder.createdAt, timeZone)}
                 </p>
               </div>
-              <div className="flex flex-col items-end gap-1.5">
+              <div className="flex flex-col items-end gap-2">
                 <StatusBadge status={selectedOrder.type} />
                 <StatusBadge status={selectedOrder.status} />
               </div>
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-xs font-semibold text-[var(--brand-text)]">Customer</h3>
-              <div className="p-3.5 border border-[var(--brand-border)] rounded-xl text-xs space-y-2 bg-[var(--brand-surface)]">
+              <h3 className="text-xs font-medium text-[var(--brand-text)]">Customer</h3>
+              <div className="p-4 border border-[var(--brand-border)] rounded-xl text-xs space-y-2 bg-[var(--brand-surface)]">
                 <div className="flex justify-between">
                   <span className="text-[var(--brand-text-muted)]">Name</span>
                   <span className="font-medium text-[var(--brand-text)]">{selectedOrder.customerName}</span>
@@ -874,7 +874,7 @@ export default function OrdersPage() {
                 <div className="flex justify-between">
                   <span className="text-[var(--brand-text-muted)]">Phone</span>
                   <span className="font-medium text-[var(--brand-text)] flex items-center gap-1 font-mono">
-                    <Phone className="h-3 w-3 text-[var(--brand-primary)]" />{' '}
+                    <Phone className="h-3.5 w-3.5 stroke-[1.5] text-[var(--brand-text-muted)]" />{' '}
                     {selectedOrder.customerPhone || 'Not provided'}
                   </span>
                 </div>
@@ -882,16 +882,16 @@ export default function OrdersPage() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-xs font-semibold text-[var(--brand-text)]">Ordered items</h3>
+              <h3 className="text-xs font-medium text-[var(--brand-text)]">Ordered items</h3>
               <div className="border border-[var(--brand-border)] rounded-xl overflow-hidden divide-y divide-[var(--brand-border)]">
                 {selectedOrder.items.map((item) => (
-                  <div key={item.id} className="p-3.5 flex justify-between items-start text-xs bg-[var(--brand-surface)]">
+                  <div key={item.id} className="p-4 flex justify-between items-start text-xs bg-[var(--brand-surface)]">
                     <div>
                       <p className="font-medium text-[var(--brand-text)]">
                         {item.name} {item.selectedSize ? `(${item.selectedSize})` : ''}
                       </p>
                       {item.selectedModifiers && item.selectedModifiers.length > 0 && (
-                        <div className="text-[11px] text-[var(--brand-text-muted)] mt-1 pl-2.5 border-l-2 border-[var(--brand-border)] space-y-0.5">
+                        <div className="text-xs text-[var(--brand-text-muted)] mt-1 pl-3 border-l-2 border-[var(--brand-border)] space-y-1">
                           {item.selectedModifiers.map((mod: SelectedModifier, idx: number) => (
                             <div key={idx}>
                               + {mod.optionName} {mod.price > 0 ? `(+${formatPrice(mod.price)})` : ''}
@@ -899,13 +899,13 @@ export default function OrdersPage() {
                           ))}
                         </div>
                       )}
-                      <p className="text-[11px] text-[var(--brand-text-muted)] mt-1 tabular-nums">
+                      <p className="text-xs text-[var(--brand-text-muted)] mt-1 tabular-nums">
                         {formatPrice(item.price)} each
                       </p>
                     </div>
                     <div className="text-right tabular-nums">
-                      <p className="font-semibold text-[var(--brand-text)]">×{item.quantity}</p>
-                      <p className="text-[11px] text-[var(--brand-text-muted)] mt-0.5">
+                      <p className="font-medium text-[var(--brand-text)]">×{item.quantity}</p>
+                      <p className="text-xs text-[var(--brand-text-muted)] mt-1">
                         {formatPrice(item.price * item.quantity)}
                       </p>
                     </div>
@@ -916,16 +916,16 @@ export default function OrdersPage() {
 
             {selectedOrder.specialNotes && (
               <div className="space-y-2">
-                <h3 className="text-xs font-semibold text-[var(--brand-text)]">Special notes</h3>
-                <div className="p-3.5 bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] text-[var(--status-warning)] rounded-xl text-xs flex gap-2">
-                  <FileText className="h-4 w-4 shrink-0 mt-0.5" />
+                <h3 className="text-xs font-medium text-[var(--brand-text)]">Special notes</h3>
+                <div className="p-4 bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] text-[var(--status-warning)] rounded-xl text-xs flex gap-2">
+                  <FileText className="h-4 w-4 stroke-[1.5] shrink-0 mt-0.5" />
                   <p>{selectedOrder.specialNotes}</p>
                 </div>
               </div>
             )}
 
             <div className="space-y-2">
-              <h3 className="text-xs font-semibold text-[var(--brand-text)]">Bill summary</h3>
+              <h3 className="text-xs font-medium text-[var(--brand-text)]">Bill summary</h3>
               <div className="p-4 bg-[var(--brand-bg)]/60 border border-[var(--brand-border)] rounded-xl text-xs space-y-2 tabular-nums">
                 <div className="flex justify-between">
                   <span className="text-[var(--brand-text-muted)]">Subtotal</span>
@@ -954,10 +954,10 @@ export default function OrdersPage() {
                   </div>
                 ) : null}
                 <div className="flex justify-between items-center pt-2 border-t border-[var(--brand-border)]">
-                  <span className="font-semibold text-[var(--brand-text)]">Payment status</span>
+                  <span className="font-medium text-[var(--brand-text)]">Payment status</span>
                   <span
                     className={cn(
-                      'px-2 py-0.5 rounded text-[11px] font-medium border',
+                      'px-2 py-0.5 rounded-md text-xs font-medium border',
                       selectedOrder.paymentStatus === 'Paid'
                         ? 'bg-[var(--status-success-bg)] text-[var(--status-success)] border-[var(--status-success-border)]'
                         : selectedOrder.paymentStatus === 'Refunded'
@@ -969,7 +969,7 @@ export default function OrdersPage() {
                     {selectedOrder.refundAmount ? ` (${formatPrice(selectedOrder.refundAmount)})` : ''}
                   </span>
                 </div>
-                <div className="flex justify-between pt-2 border-t border-[var(--brand-border)] font-semibold text-sm">
+                <div className="flex justify-between pt-2 border-t border-[var(--brand-border)] font-medium text-sm">
                   <span className="text-[var(--brand-text)]">Total</span>
                   <span className="text-[var(--brand-primary-dark)]">{formatPrice(selectedOrder.total)}</span>
                 </div>
@@ -977,7 +977,7 @@ export default function OrdersPage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xs font-semibold text-[var(--brand-text)]">Order timeline</h3>
+              <h3 className="text-xs font-medium text-[var(--brand-text)]">Order timeline</h3>
               <Timeline events={getTimelineEvents(selectedOrder)} className="px-1" />
             </div>
           </div>

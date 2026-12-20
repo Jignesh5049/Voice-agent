@@ -45,10 +45,10 @@ function getTimelineEvents(order: Order, events: TrackEvent[], timeZone: string)
 
   if (isCancelled) {
     return [
-      { title: 'Received', description: 'Order logged.', isCompleted: true, isActive: false },
+      { title: 'Received', description: 'Order logged', isCompleted: true, isActive: false },
       {
         title: 'Cancelled',
-        description: 'This order was cancelled.',
+        description: 'This order was cancelled',
         isCompleted: false,
         isActive: true,
         time: formatTime(order.updatedAt, timeZone),
@@ -59,28 +59,28 @@ function getTimelineEvents(order: Order, events: TrackEvent[], timeZone: string)
   return [
     {
       title: 'Received',
-      description: 'Your order has been received.',
+      description: 'Your order has been received',
       isCompleted: isReceived,
       isActive: order.status === 'Received',
       time: formatTime(order.createdAt, timeZone),
     },
     {
-      title: 'In Kitchen',
-      description: 'The kitchen is preparing your order.',
+      title: 'In kitchen',
+      description: 'The kitchen is preparing your order',
       isCompleted: isInKitchen,
       isActive: order.status === 'In Kitchen',
       time: isInKitchen ? formatTime(order.updatedAt, timeZone) : undefined,
     },
     {
       title: 'Ready',
-      description: 'Your order is ready for collection.',
+      description: 'Your order is ready for collection',
       isCompleted: isReady,
       isActive: order.status === 'Ready',
       time: isReady && order.status !== 'In Kitchen' ? formatTime(order.updatedAt, timeZone) : undefined,
     },
     {
       title: 'Completed',
-      description: 'Order completed.',
+      description: 'Order completed',
       isCompleted: isCompleted,
       isActive: order.status === 'Completed',
       time: isCompleted ? formatTime(order.updatedAt, timeZone) : undefined,
@@ -149,23 +149,23 @@ export default function TrackOrderPage() {
   if (!result) {
     return (
       <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[var(--brand-bg)] text-[var(--brand-text)] p-6">
-        <div className="w-full max-w-sm bg-[var(--brand-surface)] rounded-2xl border border-[var(--brand-border)] shadow-[var(--shadow-elevated)] p-6 sm:p-7">
+        <div className="w-full max-w-sm bg-[var(--brand-surface)] rounded-2xl border border-[var(--brand-border)] shadow-[var(--shadow-elevated)] p-6">
           <div className="flex flex-col items-center text-center mb-6">
             <BrandLogo variant="light" size="md" showWordmark className="justify-center" />
-            <div className="h-10 w-10 rounded-full bg-[var(--brand-primary)]/10 text-[var(--brand-primary)] flex items-center justify-center mt-5 mb-3">
-              <Lock className="h-5 w-5" />
+            <div className="h-10 w-10 rounded-lg bg-[var(--brand-bg)] border border-[var(--brand-border)] text-[var(--brand-text-muted)] flex items-center justify-center mt-5 mb-3">
+              <Lock className="h-4 w-4 stroke-[1.5]" />
             </div>
-            <h1 className="font-heading text-lg font-semibold text-[var(--brand-text)]">
+            <h1 className="font-heading text-lg font-medium text-[var(--brand-text)] font-mono tabular-nums">
               Order {orderNumber}
             </h1>
             <p className="text-xs text-[var(--brand-text-muted)] mt-1">
-              Enter the phone number used for this order to view live updates.
+              Enter the phone number used for this order to view live updates
             </p>
           </div>
 
           <form onSubmit={handleUnlock} className="space-y-4">
             <div>
-              <label htmlFor="track-phone" className="block text-xs font-medium text-[var(--brand-text)] mb-1.5">
+              <label htmlFor="track-phone" className="block text-xs font-medium text-[var(--brand-text)] mb-2">
                 Phone number
               </label>
               <input
@@ -175,29 +175,29 @@ export default function TrackOrderPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="04XX XXX XXX"
-                className="w-full px-3 py-2.5 bg-[var(--brand-bg)]/50 border border-[var(--brand-border)] rounded-lg text-sm text-[var(--brand-text)] placeholder:text-[var(--brand-text-muted)]/70 focus:bg-[var(--brand-surface)] focus:border-[var(--brand-primary)] outline-none transition-colors"
+                className="w-full h-10 px-3 bg-[var(--brand-bg)]/50 border border-[var(--brand-border)] rounded-lg text-sm text-[var(--brand-text)] placeholder:text-[var(--brand-text-muted)]/70 focus:bg-[var(--brand-surface)] focus:border-[var(--brand-primary)] outline-none transition-colors"
               />
             </div>
 
             {error && (
               <div className="flex items-start gap-2 text-xs text-[var(--status-danger)] bg-[var(--status-danger-bg)] border border-[var(--status-danger-border)] rounded-lg p-3">
-                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                <AlertCircle className="h-4 w-4 stroke-[1.5] shrink-0 mt-0.5" />
                 <p>{error}</p>
               </div>
             )}
 
             <Button type="submit" size="lg" loading={loading} disabled={!phone.trim()} className="w-full">
-              <Lock className="h-3.5 w-3.5" />
-              {loading ? 'Verifying...' : 'Unlock order'}
+              <Lock className="h-4 w-4 stroke-[1.5]" />
+              {loading ? 'Verifying…' : 'Unlock order'}
             </Button>
           </form>
 
           <div className="mt-5 pt-4 border-t border-[var(--brand-border)] text-center">
             <Link
               href="/track"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--brand-text-muted)] hover:text-[var(--brand-primary)] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-medium text-[var(--brand-text-muted)] hover:text-[var(--brand-primary)] transition-colors"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
+              <ArrowLeft className="h-4 w-4 stroke-[1.5]" />
               Look up a different order
             </Link>
           </div>
@@ -222,33 +222,33 @@ export default function TrackOrderPage() {
           </Link>
         </div>
 
-        <div className="bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] shadow-[var(--shadow-card)] p-5">
+        <div className="bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] shadow-[var(--shadow-card)] p-6">
           <div className="flex items-center justify-between gap-3 mb-1">
             <div className="flex items-center gap-2 min-w-0">
-              <Receipt className="h-4 w-4 text-[var(--brand-primary)] shrink-0" />
-              <h1 className="font-heading text-base font-semibold text-[var(--brand-text)] truncate">
+              <Receipt className="h-4 w-4 stroke-[1.5] text-[var(--brand-text-muted)] shrink-0" />
+              <h1 className="font-heading text-base font-medium text-[var(--brand-text)] font-mono tabular-nums truncate">
                 Order {order.orderNumber}
               </h1>
             </div>
             <StatusBadge status={order.status} />
           </div>
-          <p className="text-xs text-[var(--brand-text-muted)]">
+          <p className="text-xs text-[var(--brand-text-muted)] tabular-nums">
             {formatDate(order.createdAt, timeZone)} at {formatTime(order.createdAt, timeZone)}
           </p>
         </div>
 
-        <div className="bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] shadow-[var(--shadow-card)] p-5">
-          <h2 className="font-heading text-xs font-semibold text-[var(--brand-text-muted)] uppercase tracking-wider mb-4">
-            Order Progress
+        <div className="bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] shadow-[var(--shadow-card)] p-6">
+          <h2 className="font-heading text-xs font-medium text-[var(--brand-text-muted)] mb-4">
+            Order progress
           </h2>
           <Timeline events={getTimelineEvents(order, events, timeZone)} />
         </div>
 
-        <div className="bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] shadow-[var(--shadow-card)] p-5">
-          <h2 className="font-heading text-xs font-semibold text-[var(--brand-text-muted)] uppercase tracking-wider mb-3">
-            Order Summary
+        <div className="bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] shadow-[var(--shadow-card)] p-6">
+          <h2 className="font-heading text-xs font-medium text-[var(--brand-text-muted)] mb-3">
+            Order summary
           </h2>
-          <div className="space-y-2.5 mb-3">
+          <div className="space-y-3 mb-3">
             {order.items.map((item) => (
               <div key={item.id} className="flex flex-col">
                 <div className="flex justify-between text-xs">
@@ -260,12 +260,12 @@ export default function TrackOrderPage() {
                   </span>
                 </div>
                 {item.selectedModifiers && item.selectedModifiers.length > 0 && (
-                  <p className="text-[11px] text-[var(--brand-text-muted)] pl-4 mt-0.5">
+                  <p className="text-xs text-[var(--brand-text-muted)] pl-4 mt-1">
                     {item.selectedModifiers.map((m) => m.optionName).join(', ')}
                   </p>
                 )}
                 {item.itemNotes && (
-                  <span className="text-[11px] text-[var(--brand-text-muted)] italic pl-4 mt-0.5">
+                  <span className="text-xs text-[var(--brand-text-muted)] pl-4 mt-1">
                     Note: {item.itemNotes}
                   </span>
                 )}
@@ -275,15 +275,15 @@ export default function TrackOrderPage() {
 
           {order.specialNotes && (
             <div className="mb-3 p-3 bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] text-[var(--brand-text)] rounded-lg text-xs flex gap-2">
-              <FileText className="h-4 w-4 text-[var(--brand-accent)] shrink-0 mt-0.5" />
+              <FileText className="h-4 w-4 stroke-[1.5] text-[var(--brand-accent)] shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-[11px] mb-0.5">Special Instructions</p>
+                <p className="font-medium text-xs mb-1">Special instructions</p>
                 <p className="text-[var(--brand-text-muted)]">{order.specialNotes}</p>
               </div>
             </div>
           )}
 
-          <div className="border-t border-[var(--brand-border)] pt-3 space-y-1.5 text-xs">
+          <div className="border-t border-[var(--brand-border)] pt-3 space-y-2 text-xs">
             <div className="flex justify-between">
               <span className="text-[var(--brand-text-muted)]">Subtotal</span>
               <span className="font-medium text-[var(--brand-text)] tabular-nums">
@@ -296,7 +296,7 @@ export default function TrackOrderPage() {
                 {formatPrice(order.tax)}
               </span>
             </div>
-            <div className="flex justify-between pt-2 border-t border-[var(--brand-border)] font-semibold text-sm">
+            <div className="flex justify-between pt-2 border-t border-[var(--brand-border)] font-medium text-sm">
               <span className="text-[var(--brand-text)]">Total</span>
               <span className="text-[var(--brand-primary)] tabular-nums">
                 {formatPrice(order.total)}
@@ -312,18 +312,18 @@ export default function TrackOrderPage() {
               onClick={() => downloadReceipt(order, branding.businessName, timeZone)}
               className="w-full mt-4"
             >
-              <Download className="h-3.5 w-3.5" />
-              Download Receipt
+              <Download className="h-4 w-4 stroke-[1.5]" />
+              Download receipt
             </Button>
           ) : (
-            <p className="text-[11px] text-[var(--brand-text-muted)] text-center mt-4">
-              Your receipt will be available for download once your order is completed.
+            <p className="text-xs text-[var(--brand-text-muted)] text-center mt-4">
+              Your receipt will be available for download once your order is completed
             </p>
           )}
         </div>
 
         {(branding.supportPhone || branding.supportEmail || branding.footerText) && (
-          <div className="text-center text-[11px] text-[var(--brand-text-muted)] py-2 space-y-1">
+          <div className="text-center text-xs text-[var(--brand-text-muted)] py-2 space-y-1">
             {(branding.supportPhone || branding.supportEmail) && (
               <p>
                 Need help? {[branding.supportPhone, branding.supportEmail].filter(Boolean).join(' · ')}

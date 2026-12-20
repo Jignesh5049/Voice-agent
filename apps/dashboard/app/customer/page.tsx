@@ -381,8 +381,8 @@ export default function CustomerPage() {
           <div className="flex items-center gap-3">
             {viewState === 'tracking' ? (
               <Button type="button" variant="outline" size="sm" onClick={() => setViewState('menu')}>
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Back to Menu
+                <ArrowLeft className="h-4 w-4 stroke-[1.5]" />
+                Back to menu
               </Button>
             ) : (
               <Button
@@ -392,9 +392,9 @@ export default function CustomerPage() {
                 onClick={() => setIsCartOpen(true)}
                 className="relative"
               >
-                <ShoppingBag className="h-4 w-4" />
-                <span>Order Bag</span>
-                <span className="ml-1 px-1.5 py-0.5 rounded bg-black/15 text-[11px] font-semibold tabular-nums">
+                <ShoppingBag className="h-4 w-4 stroke-[1.5]" />
+                <span>Order bag</span>
+                <span className="ml-1 px-1.5 py-0.5 rounded bg-black/15 text-xs font-mono font-medium tabular-nums">
                   {cart.reduce((sum, item) => sum + item.quantity, 0)}
                 </span>
               </Button>
@@ -410,27 +410,27 @@ export default function CustomerPage() {
             {/* Editorial Tenant Hero */}
             <section className="rounded-2xl bg-[var(--brand-primary-dark)] text-[var(--brand-on-dark)] p-6 sm:p-8 border border-[var(--brand-primary-dark)] flex flex-col md:flex-row md:items-center md:justify-between gap-6">
               <div className="space-y-2 max-w-xl">
-                <p className="text-[11px] font-medium uppercase tracking-widest text-[var(--brand-secondary)]">
-                  {branding.tagline || 'Direct Ordering'}
+                <p className="text-xs font-medium text-[var(--brand-secondary)]">
+                  {branding.tagline || 'Direct ordering'}
                 </p>
-                <h1 className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight">
+                <h1 className="font-heading text-2xl sm:text-3xl font-medium">
                   {branding.businessName}
                 </h1>
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-white/80 pt-1">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/80 pt-1">
                   {branding.address && (
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-[var(--brand-secondary)]" />
+                      <MapPin className="h-4 w-4 stroke-[1.5] text-[var(--brand-secondary)]" />
                       {branding.address}
                     </span>
                   )}
                   {branding.supportPhone && (
                     <span className="inline-flex items-center gap-1.5">
-                      <Phone className="h-3.5 w-3.5 text-[var(--brand-secondary)]" />
+                      <Phone className="h-4 w-4 stroke-[1.5] text-[var(--brand-secondary)]" />
                       {branding.supportPhone}
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-[var(--brand-secondary)]" />
+                    <Clock className="h-4 w-4 stroke-[1.5] text-[var(--brand-secondary)]" />
                     Estimated prep 15–20 mins
                   </span>
                 </div>
@@ -445,7 +445,7 @@ export default function CustomerPage() {
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
                   className={cn(
-                    'px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors border cursor-pointer',
+                    'px-4 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors border cursor-pointer',
                     selectedCategory === cat
                       ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] border-[var(--brand-primary)]'
                       : 'bg-[var(--brand-surface)] text-[var(--brand-text-muted)] border-[var(--brand-border)] hover:text-[var(--brand-text)]',
@@ -459,10 +459,10 @@ export default function CustomerPage() {
             {/* Menu Grid */}
             {filteredItems.length === 0 ? (
               <div className="bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-xl p-10 text-center">
-                <Utensils className="h-7 w-7 text-[var(--brand-text-muted)] mx-auto mb-2" />
+                <Utensils className="h-6 w-6 stroke-[1.5] text-[var(--brand-text-muted)] mx-auto mb-2" />
                 <p className="text-sm font-medium text-[var(--brand-text)]">No available items</p>
                 <p className="text-xs text-[var(--brand-text-muted)] mt-1">
-                  Select another category or check back shortly.
+                  Select another category or check back shortly
                 </p>
               </div>
             ) : (
@@ -475,11 +475,11 @@ export default function CustomerPage() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h3 className="font-heading text-sm font-semibold text-[var(--brand-text)] truncate">
+                        <h3 className="font-heading text-sm font-medium text-[var(--brand-text)] truncate">
                           {item.name}
                         </h3>
                         <p className="text-xs text-[var(--brand-text-muted)] mt-1 line-clamp-2">
-                          {item.description || 'Prepared fresh to order.'}
+                          {item.description || 'Prepared fresh to order'}
                         </p>
                       </div>
                       {item.image && (
@@ -492,11 +492,11 @@ export default function CustomerPage() {
                       )}
                     </div>
                     <div className="flex items-center justify-between pt-2 border-t border-[var(--brand-border)]/70">
-                      <span className="text-sm font-semibold text-[var(--brand-primary-dark)] tabular-nums">
+                      <span className="text-sm font-medium text-[var(--brand-primary-dark)] tabular-nums">
                         {formatPrice(item.price)}
                       </span>
                       <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--brand-primary)]">
-                        Customize <ChevronRight className="h-3.5 w-3.5" />
+                        Customize <ChevronRight className="h-4 w-4 stroke-[1.5]" />
                       </span>
                     </div>
                   </div>
@@ -510,12 +510,12 @@ export default function CustomerPage() {
           <div className="max-w-xl mx-auto bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-2xl p-6 shadow-[var(--shadow-card)] space-y-5">
             <div className="flex items-center justify-between border-b border-[var(--brand-border)] pb-4">
               <div>
-                <p className="text-xs text-[var(--brand-text-muted)]">Order Reference</p>
-                <h2 className="font-heading text-lg font-semibold text-[var(--brand-text)]">
+                <p className="text-xs text-[var(--brand-text-muted)]">Order reference</p>
+                <h2 className="font-heading text-lg font-medium text-[var(--brand-text)] font-mono tabular-nums">
                   {activeTrackedOrder.orderNumber}
                 </h2>
               </div>
-              <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--status-info-bg)] text-[var(--status-info)] border border-[var(--status-info-border)]">
+              <span className="px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--status-info-bg)] text-[var(--status-info)] border border-[var(--status-info-border)]">
                 {activeTrackedOrder.status}
               </span>
             </div>
@@ -528,21 +528,21 @@ export default function CustomerPage() {
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[var(--brand-text-muted)]">Order Type</span>
+                <span className="text-[var(--brand-text-muted)]">Order type</span>
                 <span className="font-medium text-[var(--brand-text)]">
                   {activeTrackedOrder.type}
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-[var(--brand-text-muted)]">Total</span>
-                <span className="font-semibold text-[var(--brand-primary)] tabular-nums">
+                <span className="font-medium text-[var(--brand-primary)] tabular-nums">
                   {formatPrice(activeTrackedOrder.total)}
                 </span>
               </div>
             </div>
 
             <p className="text-xs text-[var(--brand-text-muted)] pt-2 border-t border-[var(--brand-border)]">
-              Enjoy your order from {branding.businessName}.
+              Enjoy your order from {branding.businessName}
             </p>
           </div>
         )}
@@ -556,29 +556,29 @@ export default function CustomerPage() {
             onClick={() => setCustomizingItem(null)}
           />
           <div className="relative z-10 w-full max-w-md bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-2xl shadow-[var(--shadow-elevated)] overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="px-5 py-4 border-b border-[var(--brand-border)] flex items-center justify-between">
+            <div className="px-6 py-4 border-b border-[var(--brand-border)] flex items-center justify-between">
               <div>
-                <h3 className="font-heading text-sm font-semibold text-[var(--brand-text)]">
+                <h3 className="font-heading text-sm font-medium text-[var(--brand-text)]">
                   {customizingItem.name}
                 </h3>
-                <p className="text-[11px] text-[var(--brand-text-muted)] mt-0.5">
+                <p className="text-xs text-[var(--brand-text-muted)] mt-1">
                   {customizingItem.description}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setCustomizingItem(null)}
-                className="p-1.5 rounded-lg text-[var(--brand-text-muted)] hover:bg-[var(--brand-bg)] cursor-pointer"
+                className="p-2 rounded-lg text-[var(--brand-text-muted)] hover:bg-[var(--brand-bg)] cursor-pointer"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4 stroke-[1.5]" />
               </button>
             </div>
 
-            <div className="p-5 overflow-y-auto space-y-5 text-xs">
+            <div className="p-6 overflow-y-auto space-y-5 text-xs">
               {customizingItem.sizes && customizingItem.sizes.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[var(--brand-text-muted)] uppercase tracking-wider text-[11px]">
-                    Select Size
+                  <h4 className="font-medium text-[var(--brand-text-muted)] text-xs">
+                    Select size
                   </h4>
                   <div className="grid grid-cols-2 gap-2">
                     {customizingItem.sizes.map((size) => {
@@ -607,11 +607,11 @@ export default function CustomerPage() {
               {customizingItem.modifierGroups?.map((group) => (
                 <div key={group.id} className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-semibold text-[var(--brand-text-muted)] uppercase tracking-wider text-[11px]">
+                    <h4 className="font-medium text-[var(--brand-text-muted)] text-xs">
                       {group.name}
                     </h4>
                     {group.required && (
-                      <span className="text-[10px] font-medium text-[var(--brand-primary)]">Required</span>
+                      <span className="text-xs font-medium text-[var(--brand-primary)]">Required</span>
                     )}
                   </div>
                   <div className="space-y-1.5">
@@ -656,8 +656,8 @@ export default function CustomerPage() {
               ))}
 
               <div>
-                <h4 className="font-semibold text-[var(--brand-text-muted)] uppercase tracking-wider text-[11px] mb-1.5">
-                  Special Instructions
+                <h4 className="font-medium text-[var(--brand-text-muted)] text-xs mb-2">
+                  Special instructions
                 </h4>
                 <textarea
                   rows={2}
@@ -700,20 +700,20 @@ export default function CustomerPage() {
         <div className="fixed inset-0 z-50 flex justify-end">
           <div className="fixed inset-0 bg-[var(--brand-text)]/45" onClick={() => setIsCartOpen(false)} />
           <div className="relative z-10 w-full max-w-md bg-[var(--brand-surface)] border-l border-[var(--brand-border)] shadow-[var(--shadow-elevated)] flex flex-col h-full">
-            <div className="px-5 py-4 border-b border-[var(--brand-border)] flex items-center justify-between">
-              <h3 className="font-heading text-sm font-semibold text-[var(--brand-text)]">
-                Your Order
+            <div className="px-6 py-4 border-b border-[var(--brand-border)] flex items-center justify-between">
+              <h3 className="font-heading text-sm font-medium text-[var(--brand-text)]">
+                Your order
               </h3>
               <button
                 type="button"
                 onClick={() => setIsCartOpen(false)}
-                className="p-1.5 rounded-lg text-[var(--brand-text-muted)] hover:bg-[var(--brand-bg)] cursor-pointer"
+                className="p-2 rounded-lg text-[var(--brand-text-muted)] hover:bg-[var(--brand-bg)] cursor-pointer"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4 stroke-[1.5]" />
               </button>
             </div>
 
-            <form onSubmit={handlePlaceOrder} className="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
+            <form onSubmit={handlePlaceOrder} className="flex-1 overflow-y-auto p-6 space-y-5 text-xs">
               {cart.length === 0 ? (
                 <div className="py-12 text-center text-[var(--brand-text-muted)]">
                   Your bag is empty. Select items from the menu to begin.
@@ -728,7 +728,7 @@ export default function CustomerPage() {
                       >
                         <div className="min-w-0">
                           <p className="font-medium text-[var(--brand-text)] truncate">{item.name}</p>
-                          <p className="text-[11px] text-[var(--brand-text-muted)] tabular-nums">
+                          <p className="text-xs text-[var(--brand-text-muted)] tabular-nums">
                             {formatPrice(item.price)} each
                           </p>
                         </div>
@@ -764,8 +764,8 @@ export default function CustomerPage() {
 
                   {/* Order Method */}
                   <div className="space-y-2">
-                    <p className="font-semibold text-[var(--brand-text-muted)] uppercase tracking-wider text-[11px]">
-                      Order Method
+                    <p className="font-medium text-[var(--brand-text-muted)] text-xs">
+                      Order method
                     </p>
                     <div className="grid grid-cols-2 gap-2">
                       {(['Pickup', 'Dine-in'] as OrderType[]).map((method) => (
@@ -774,13 +774,13 @@ export default function CustomerPage() {
                           type="button"
                           onClick={() => setOrderType(method)}
                           className={cn(
-                            'p-2.5 rounded-lg border flex items-center justify-center gap-1.5 font-medium cursor-pointer',
+                            'p-3 rounded-lg border flex items-center justify-center gap-2 font-medium cursor-pointer',
                             orderType === method
                               ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/10 text-[var(--brand-primary-dark)]'
                               : 'border-[var(--brand-border)] text-[var(--brand-text)]',
                           )}
                         >
-                          <Store className="h-3.5 w-3.5" />
+                          <Store className="h-4 w-4 stroke-[1.5]" />
                           {method}
                         </button>
                       ))}
@@ -788,30 +788,30 @@ export default function CustomerPage() {
                   </div>
 
                   {/* Contact */}
-                  <div className="space-y-2.5">
-                    <p className="font-semibold text-[var(--brand-text-muted)] uppercase tracking-wider text-[11px]">
-                      Contact Details
+                  <div className="space-y-3">
+                    <p className="font-medium text-[var(--brand-text-muted)] text-xs">
+                      Contact details
                     </p>
                     <div className="relative">
-                      <User className="h-3.5 w-3.5 text-[var(--brand-text-muted)] absolute left-3 top-2.5" />
+                      <User className="h-4 w-4 stroke-[1.5] text-[var(--brand-text-muted)] absolute left-3 top-2.5" />
                       <input
                         type="text"
                         required
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder="Full name"
-                        className="w-full pl-8 pr-3 py-2 border border-[var(--brand-border)] rounded-lg bg-[var(--brand-surface)] outline-none focus:border-[var(--brand-primary)]"
+                        className="w-full pl-9 pr-3 py-2 border border-[var(--brand-border)] rounded-lg bg-[var(--brand-surface)] outline-none focus:border-[var(--brand-primary)]"
                       />
                     </div>
                     <div className="relative">
-                      <Phone className="h-3.5 w-3.5 text-[var(--brand-text-muted)] absolute left-3 top-2.5" />
+                      <Phone className="h-4 w-4 stroke-[1.5] text-[var(--brand-text-muted)] absolute left-3 top-2.5" />
                       <input
                         type="tel"
                         required
                         value={customerPhone}
                         onChange={(e) => setCustomerPhone(e.target.value)}
                         placeholder="Mobile phone"
-                        className="w-full pl-8 pr-3 py-2 border border-[var(--brand-border)] rounded-lg bg-[var(--brand-surface)] outline-none focus:border-[var(--brand-primary)]"
+                        className="w-full pl-9 pr-3 py-2 border border-[var(--brand-border)] rounded-lg bg-[var(--brand-surface)] outline-none focus:border-[var(--brand-primary)]"
                       />
                     </div>
                     <input
@@ -825,17 +825,17 @@ export default function CustomerPage() {
 
                   {/* Tip */}
                   <div className="space-y-2">
-                    <p className="font-semibold text-[var(--brand-text-muted)] uppercase tracking-wider text-[11px]">
+                    <p className="font-medium text-[var(--brand-text-muted)] text-xs">
                       Tip
                     </p>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-2">
                       {(['none', '5%', '10%', '15%', 'custom'] as const).map((opt) => (
                         <button
                           key={opt}
                           type="button"
                           onClick={() => setTipOption(opt)}
                           className={cn(
-                            'px-2.5 py-1.5 rounded-lg border text-xs font-medium cursor-pointer',
+                            'px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer',
                             tipOption === opt
                               ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
                               : 'border-[var(--brand-border)] text-[var(--brand-text)]',
@@ -860,18 +860,18 @@ export default function CustomerPage() {
 
                   {/* Promo */}
                   <div className="space-y-2">
-                    <p className="font-semibold text-[var(--brand-text-muted)] uppercase tracking-wider text-[11px]">
-                      Promo Code
+                    <p className="font-medium text-[var(--brand-text-muted)] text-xs">
+                      Promo code
                     </p>
                     <div className="flex gap-2">
                       <div className="relative flex-1">
-                        <Tag className="h-3.5 w-3.5 text-[var(--brand-text-muted)] absolute left-3 top-2.5" />
+                        <Tag className="h-4 w-4 stroke-[1.5] text-[var(--brand-text-muted)] absolute left-3 top-2.5" />
                         <input
                           type="text"
                           value={couponInput}
                           onChange={(e) => setCouponInput(e.target.value)}
                           placeholder="e.g. WELCOME10"
-                          className="w-full pl-8 pr-3 py-2 border border-[var(--brand-border)] rounded-lg bg-[var(--brand-surface)] uppercase outline-none focus:border-[var(--brand-primary)]"
+                          className="w-full pl-9 pr-3 py-2 border border-[var(--brand-border)] rounded-lg bg-[var(--brand-surface)] uppercase outline-none focus:border-[var(--brand-primary)]"
                         />
                       </div>
                       <Button type="button" variant="outline" onClick={handleApplyCoupon}>
@@ -879,8 +879,8 @@ export default function CustomerPage() {
                       </Button>
                     </div>
                     {couponError && (
-                      <p className="text-[11px] text-[var(--status-danger)] flex items-center gap-1">
-                        <AlertCircle className="h-3.5 w-3.5" />
+                      <p className="text-xs text-[var(--status-danger)] flex items-center gap-1">
+                        <AlertCircle className="h-4 w-4 stroke-[1.5]" />
                         {couponError}
                       </p>
                     )}
@@ -888,8 +888,8 @@ export default function CustomerPage() {
 
                   {/* Payment */}
                   <div className="space-y-2">
-                    <p className="font-semibold text-[var(--brand-text-muted)] uppercase tracking-wider text-[11px]">
-                      Payment Method
+                    <p className="font-medium text-[var(--brand-text-muted)] text-xs">
+                      Payment method
                     </p>
                     <div className="grid grid-cols-2 gap-2">
                       {(['card', 'cash'] as const).map((method) => (
@@ -898,20 +898,20 @@ export default function CustomerPage() {
                           type="button"
                           onClick={() => setPaymentMethod(method)}
                           className={cn(
-                            'p-2.5 rounded-lg border font-medium capitalize cursor-pointer',
+                            'p-3 rounded-lg border font-medium cursor-pointer',
                             paymentMethod === method
                               ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/10 text-[var(--brand-primary-dark)]'
                               : 'border-[var(--brand-border)] text-[var(--brand-text)]',
                           )}
                         >
-                          {method === 'card' ? 'Pay by Card' : 'Pay at Counter'}
+                          {method === 'card' ? 'Pay by card' : 'Pay at counter'}
                         </button>
                       ))}
                     </div>
                   </div>
 
                   {/* Totals */}
-                  <div className="border-t border-[var(--brand-border)] pt-3 space-y-1.5">
+                  <div className="border-t border-[var(--brand-border)] pt-3 space-y-2">
                     <div className="flex justify-between text-[var(--brand-text-muted)]">
                       <span>Subtotal</span>
                       <span className="tabular-nums">{formatPrice(subtotal)}</span>
@@ -928,7 +928,7 @@ export default function CustomerPage() {
                         <span className="tabular-nums">{formatPrice(tipAmount)}</span>
                       </div>
                     )}
-                    <div className="flex justify-between font-semibold text-sm pt-2 border-t border-[var(--brand-border)]">
+                    <div className="flex justify-between font-medium text-sm pt-2 border-t border-[var(--brand-border)]">
                       <span>Total</span>
                       <span className="text-[var(--brand-primary)] tabular-nums">
                         {formatPrice(grandTotal)}
@@ -937,7 +937,7 @@ export default function CustomerPage() {
                   </div>
 
                   <Button type="submit" size="lg" className="w-full">
-                    Place Order · {formatPrice(grandTotal)}
+                    Place order · {formatPrice(grandTotal)}
                   </Button>
                 </>
               )}

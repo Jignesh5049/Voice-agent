@@ -26,8 +26,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-xs rounded-lg gap-1.5',
-  md: 'h-9 px-3.5 text-xs rounded-lg gap-1.5',
+  sm: 'h-8 px-3 text-xs rounded-lg gap-2',
+  md: 'h-9 px-4 text-sm rounded-lg gap-2',
   lg: 'h-10 px-4 text-sm rounded-lg gap-2',
 };
 
@@ -44,7 +44,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       disabled={disabled || loading}
       className={cn(
-        'inline-flex items-center justify-center font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none whitespace-nowrap',
+        'inline-flex items-center justify-center font-medium transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]/30 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none whitespace-nowrap',
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],
         className,

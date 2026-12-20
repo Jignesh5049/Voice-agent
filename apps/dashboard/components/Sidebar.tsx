@@ -47,19 +47,19 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({ onNavigate, onCl
             aria-label="Close navigation menu"
             className="p-1.5 rounded-lg text-[var(--brand-text-muted)] hover:text-[var(--brand-text)] hover:bg-[var(--brand-bg)] lg:hidden cursor-pointer"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4 stroke-[1.5]" />
           </button>
         )}
       </div>
 
       {/* Navigation Sections */}
-      <nav className="flex-1 px-3 py-4 overflow-y-auto space-y-5" aria-label="Primary navigation">
+      <nav className="flex-1 px-3 py-4 overflow-y-auto space-y-6" aria-label="Primary navigation">
         {sections.map((section) => (
           <div key={section.title} className="space-y-1">
-            <p className="px-3 text-[11px] font-medium text-[var(--brand-text-muted)] mb-1.5">
+            <p className="px-3 text-xs font-normal text-[var(--brand-text-muted)] mb-2">
               {section.title}
             </p>
-            <div className="space-y-0.5">
+            <div className="space-y-1">
               {section.items.map((item) => {
                 const isActive = isActiveRoute(pathname, item.href);
                 const Icon = item.icon;
@@ -70,21 +70,21 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({ onNavigate, onCl
                     href={item.href}
                     onClick={onNavigate}
                     className={cn(
-                      'group relative flex items-center gap-2.5 h-9 px-3 rounded-lg text-[13px] font-medium transition-colors',
+                      'group relative flex items-center gap-2 h-9 px-3 rounded-lg text-sm transition-colors border',
                       isActive
-                        ? 'bg-[color-mix(in_srgb,var(--brand-primary)_10%,transparent)] text-[var(--brand-primary-dark)]'
-                        : 'text-[var(--brand-text-muted)] hover:text-[var(--brand-text)] hover:bg-[var(--brand-bg)]/70',
+                        ? 'bg-[var(--brand-bg)] text-[var(--brand-text)] border-[var(--brand-border)]/80 font-medium'
+                        : 'text-[var(--brand-text-muted)] hover:text-[var(--brand-text)] hover:bg-[var(--brand-bg)]/60 border-transparent font-normal',
                     )}
                   >
                     {isActive && (
                       <span
-                        className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[var(--brand-primary)]"
+                        className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r bg-[var(--brand-primary)]"
                         aria-hidden="true"
                       />
                     )}
                     <Icon
                       className={cn(
-                        'h-4 w-4 shrink-0 stroke-[1.65] transition-colors',
+                        'h-4 w-4 shrink-0 stroke-[1.5] transition-colors',
                         isActive
                           ? 'text-[var(--brand-primary)]'
                           : 'text-[var(--brand-text-muted)] group-hover:text-[var(--brand-text)]',
@@ -94,10 +94,10 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({ onNavigate, onCl
                     {item.badge !== undefined && item.badge > 0 && (
                       <span
                         className={cn(
-                          'text-[11px] font-medium px-1.5 py-0.5 rounded-full tabular-nums shrink-0 leading-none',
+                          'text-xs font-mono tabular-nums shrink-0 leading-none',
                           isActive
-                            ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
-                            : 'bg-[var(--brand-bg)] text-[var(--brand-text)] border border-[var(--brand-border)]',
+                            ? 'text-[var(--brand-primary)] font-medium'
+                            : 'text-[var(--brand-text-muted)]',
                         )}
                       >
                         {item.badge}
@@ -112,15 +112,15 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({ onNavigate, onCl
       </nav>
 
       {/* Operator Footer & White-Label Attribution */}
-      <div className="border-t border-[var(--brand-border)] bg-[var(--brand-bg)]/45 p-3.5 space-y-2.5 shrink-0">
-        <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-full bg-[var(--brand-secondary)]/45 border border-[var(--brand-border)] flex items-center justify-center text-[var(--brand-primary-dark)] font-semibold text-xs shrink-0">
+      <div className="border-t border-[var(--brand-border)] bg-[var(--brand-bg)]/45 p-4 space-y-2 shrink-0">
+        <div className="flex items-center gap-3">
+          <div className="h-8 w-8 rounded-lg bg-[var(--brand-secondary)]/45 border border-[var(--brand-border)] flex items-center justify-center text-[var(--brand-primary-dark)] font-medium text-xs shrink-0">
             {initials}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold text-[var(--brand-text)] truncate">{userName}</p>
+            <p className="text-xs font-medium text-[var(--brand-text)] truncate">{userName}</p>
             {currentUser?.email && (
-              <p className="text-[11px] text-[var(--brand-text-muted)] truncate">{currentUser.email}</p>
+              <p className="text-xs text-[var(--brand-text-muted)] truncate">{currentUser.email}</p>
             )}
           </div>
           <button
@@ -128,14 +128,14 @@ export const SidebarContent: React.FC<SidebarContentProps> = ({ onNavigate, onCl
             onClick={() => logout()}
             title="Sign out"
             aria-label="Sign out"
-            className="p-1.5 rounded-lg border border-[var(--brand-border)] bg-[var(--brand-surface)] text-[var(--brand-text-muted)] hover:text-[var(--status-danger)] hover:border-[var(--status-danger-border)] transition-colors shrink-0 cursor-pointer"
+            className="p-2 rounded-lg border border-[var(--brand-border)] bg-[var(--brand-surface)] text-[var(--brand-text-muted)] hover:text-[var(--status-danger)] hover:border-[var(--status-danger-border)] transition-colors shrink-0 cursor-pointer"
           >
-            <LogOut className="h-3.5 w-3.5" />
+            <LogOut className="h-4 w-4 stroke-[1.5]" />
           </button>
         </div>
 
         {branding.footerText && (
-          <p className="text-[10px] text-[var(--brand-text-muted)] truncate px-0.5">
+          <p className="text-xs text-[var(--brand-text-muted)] truncate">
             {branding.footerText}
           </p>
         )}

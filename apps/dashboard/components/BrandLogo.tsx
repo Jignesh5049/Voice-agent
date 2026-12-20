@@ -34,7 +34,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const initials = getInitials(branding.businessName);
 
   return (
-    <div className={cn('flex items-center gap-2.5 min-w-0', className)}>
+    <div className={cn('flex items-center gap-3 min-w-0', className)}>
       {resolvedLogoUrl && !imgError ? (
         <div
           className={cn(
@@ -55,7 +55,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       ) : (
         <div
           className={cn(
-            'shrink-0 flex items-center justify-center font-semibold tracking-tight border select-none',
+            'shrink-0 flex items-center justify-center font-medium border select-none',
             boxSize,
             variant === 'dark'
               ? 'bg-[var(--brand-secondary)] text-[var(--brand-primary-dark)] border-[var(--brand-secondary)]/60'
@@ -71,7 +71,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         <div className="flex flex-col min-w-0">
           <span
             className={cn(
-              'font-heading font-semibold tracking-tight truncate leading-tight',
+              'font-heading font-medium truncate leading-tight',
               size === 'sm' ? 'text-sm' : size === 'lg' ? 'text-base' : 'text-sm',
               variant === 'dark' ? 'text-[var(--brand-on-dark)]' : 'text-[var(--brand-text)]',
             )}
@@ -81,7 +81,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           {showTagline && branding.tagline && (
             <span
               className={cn(
-                'text-[11px] truncate leading-tight mt-0.5',
+                'text-xs truncate leading-tight mt-0.5',
                 variant === 'dark' ? 'text-[var(--brand-secondary)]' : 'text-[var(--brand-text-muted)]',
               )}
             >

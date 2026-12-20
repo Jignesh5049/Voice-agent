@@ -20,6 +20,7 @@ interface StatusBadgeProps {
 export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, className }) => {
   let badgeStyle = 'bg-[var(--brand-bg)] text-[var(--brand-text-muted)] border-[var(--brand-border)]';
   let dotStyle = 'bg-[var(--brand-text-muted)]';
+  let showLiveDot = false;
   const label = status;
 
   switch (status) {
@@ -27,32 +28,39 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, className }) =
     case 'Received':
       badgeStyle = 'bg-[var(--status-info-bg)] text-[var(--status-info)] border-[var(--status-info-border)]';
       dotStyle = 'bg-[var(--brand-primary)]';
+      showLiveDot = true;
       break;
     case 'In Kitchen':
       badgeStyle = 'bg-[var(--status-warning-bg)] text-[var(--status-warning)] border-[var(--status-warning-border)]';
       dotStyle = 'bg-[var(--brand-accent)]';
+      showLiveDot = true;
       break;
     case 'Ready':
       badgeStyle = 'bg-[var(--status-success-bg)] text-[var(--status-success)] border-[var(--status-success-border)]';
       dotStyle = 'bg-[var(--status-success)]';
+      showLiveDot = true;
       break;
     case 'Completed':
       badgeStyle = 'bg-[var(--brand-bg)] text-[var(--brand-text)] border-[var(--brand-border)]';
       dotStyle = 'bg-[var(--brand-text-muted)]';
+      showLiveDot = true;
       break;
     case 'Cancelled':
       badgeStyle = 'bg-[var(--status-danger-bg)] text-[var(--status-danger)] border-[var(--status-danger-border)]';
       dotStyle = 'bg-[var(--status-danger)]';
+      showLiveDot = true;
       break;
 
     // Menu Availability
     case 'Available':
       badgeStyle = 'bg-[var(--status-success-bg)] text-[var(--status-success)] border-[var(--status-success-border)]';
       dotStyle = 'bg-[var(--status-success)]';
+      showLiveDot = true;
       break;
     case 'Out of Stock':
       badgeStyle = 'bg-[var(--status-danger-bg)] text-[var(--status-danger)] border-[var(--status-danger-border)]';
       dotStyle = 'bg-[var(--status-danger)]';
+      showLiveDot = true;
       break;
 
     // Order Types — warm champagne & espresso hierarchy
@@ -91,12 +99,12 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, className }) =
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border whitespace-nowrap',
+        'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium border whitespace-nowrap',
         badgeStyle,
         className,
       )}
     >
-      <span className={cn('h-1.5 w-1.5 rounded-full shrink-0', dotStyle)} />
+      {showLiveDot && <span className={cn('h-1.5 w-1.5 rounded-full shrink-0', dotStyle)} />}
       {label}
     </span>
   );
