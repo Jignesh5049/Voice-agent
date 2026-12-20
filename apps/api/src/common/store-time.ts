@@ -1,5 +1,5 @@
 /** All trading reports use the shop's calendar, independent of host/browser TZ. */
-export const STORE_TZ = "Australia/Adelaide";
+export const STORE_TZ = "Asia/Kolkata";
 export type Timeframe = "today" | "7d" | "30d" | "12m";
 const dateFormatter = new Intl.DateTimeFormat("en-CA", {
   timeZone: STORE_TZ, year: "numeric", month: "2-digit", day: "2-digit",

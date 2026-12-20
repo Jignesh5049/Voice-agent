@@ -118,7 +118,7 @@ export class SmsService {
       const trackingUrl = `${appUrl}/track/${encodeURIComponent(input.orderNumber)}`;
       const body = this.withOptOutFooter(
         `${brandName}: thanks ${input.customerName}! Order ${input.orderNumber} confirmed. ` +
-          `Total $${total}. ${verb} in about ${input.estimatedPrepMinutes} minutes. ` +
+          `Total ₹${total}. ${verb} in about ${input.estimatedPrepMinutes} minutes. ` +
           `Track it: ${trackingUrl}`,
       );
 

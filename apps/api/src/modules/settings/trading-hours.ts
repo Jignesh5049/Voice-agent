@@ -98,7 +98,7 @@ export function isWithinWindow(
 
 /** Full weekday name in the store's timezone — not the server's. */
 export function localWeekday(timezone: string, now = new Date()): string {
-  return new Intl.DateTimeFormat("en-AU", { timeZone: timezone, weekday: "long" }).format(now);
+  return new Intl.DateTimeFormat("en-IN", { timeZone: timezone, weekday: "long" }).format(now);
 }
 
 /**
@@ -122,7 +122,7 @@ export function evaluateTradingHours(
   input: TradingHoursInput,
   now = new Date(),
 ): TradingHoursResult {
-  const timezone = input.timezone || "Australia/Adelaide";
+  const timezone = input.timezone || "Asia/Kolkata";
   const localTime = localTimeString(timezone, now);
 
   // Per-day schedule wins when present. opensAt/closesAt then become derived

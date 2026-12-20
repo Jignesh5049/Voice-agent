@@ -17,18 +17,18 @@ export function formatPhoneForDisplay(phone: string): string {
   return phone;
 }
 
-// Format price in AUD
+// Format price in INR
 export function formatPrice(amount: number): string {
-  return new Intl.NumberFormat("en-AU", {
+  return new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "AUD",
+    currency: "INR",
   }).format(amount);
 }
 
-// Get local ISO date string (Australia/Adelaide timezone)
+// Get local ISO date string (Asia/Kolkata timezone)
 export function getLocalISODate(date: Date): string {
-  return date.toLocaleDateString("en-AU", {
-    timeZone: "Australia/Adelaide",
+  return date.toLocaleDateString("en-IN", {
+    timeZone: "Asia/Kolkata",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",

@@ -19,7 +19,7 @@ import {
   AlertCircle,
   X,
   Layers,
-  DollarSign,
+  IndianRupee,
   Settings2,
   Calendar,
   SlidersHorizontal,
@@ -436,18 +436,18 @@ export default function MenuPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shrink-0">
         <div>
-          <h2 className="font-heading text-xl font-semibold tracking-tight text-[var(--brand-text)]">
+          <h2 className="font-heading text-2xl font-medium text-[var(--brand-text)]">
             Menu catalog
           </h2>
-          <p className="text-xs text-[var(--brand-text-muted)] mt-0.5">
-            Manage {branding.businessName} categories, items, pricing, and modifier options.
+          <p className="text-xs text-[var(--brand-text-muted)] mt-1">
+            Manage {branding.businessName} categories, items, pricing, and modifier options
           </p>
         </div>
         <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
           <button
             type="button"
             onClick={() => setShowImport((v) => !v)}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[var(--brand-surface)] border border-[var(--brand-border)] hover:bg-[var(--brand-bg)] text-[var(--brand-text)] font-medium rounded-lg text-xs transition-colors cursor-pointer"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 h-9 px-4 bg-[var(--brand-surface)] border border-[var(--brand-border)] hover:bg-[var(--brand-bg)] text-[var(--brand-text)] font-medium rounded-lg text-xs transition-colors cursor-pointer"
           >
             {showImport ? 'Close import' : 'Import CSV'}
           </button>
@@ -458,9 +458,9 @@ export default function MenuPage() {
               setDrawerMode('add');
               setIsDrawerOpen(true);
             }}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-dark)] text-[var(--brand-on-primary)] font-medium rounded-lg text-xs transition-colors cursor-pointer"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 h-9 px-4 bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-dark)] text-[var(--brand-on-primary)] font-medium rounded-lg text-xs transition-colors cursor-pointer"
           >
-            <Plus className="h-4 w-4" /> Add product
+            <Plus className="h-4 w-4 stroke-[1.5]" /> Add product
           </button>
         </div>
       </div>
@@ -470,19 +470,19 @@ export default function MenuPage() {
       )}
 
       {/* Filter Toolbar */}
-      <div className="bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-xl p-3 shadow-[var(--shadow-card)] space-y-2.5 shrink-0">
-        <div className="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center">
+      <div className="bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-xl p-3 shadow-[var(--shadow-card)] space-y-3 shrink-0">
+        <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
           <div className="relative flex-1">
-            <Search className="absolute inset-y-0 left-3 my-auto h-3.5 w-3.5 text-[var(--brand-text-muted)]" />
+            <Search className="absolute inset-y-0 left-3 my-auto h-4 w-4 stroke-[1.5] text-[var(--brand-text-muted)]" />
             <input
               type="text"
-              placeholder="Search by item name, description, or identifier"
+              placeholder="Search menu items"
               value={searchTerm}
               onChange={(e) => {
                 setSearchTerm(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full pl-9 pr-3 py-2 text-xs bg-[var(--brand-bg)]/55 border border-[var(--brand-border)] rounded-lg text-[var(--brand-text)] placeholder:text-[var(--brand-text-muted)] focus:bg-[var(--brand-surface)] transition-colors"
+              className="w-full h-9 pl-9 pr-3 text-sm bg-[var(--brand-bg)]/55 border border-[var(--brand-border)] rounded-lg text-[var(--brand-text)] placeholder:text-[var(--brand-text-muted)] focus:bg-[var(--brand-surface)] transition-colors"
             />
           </div>
 
@@ -580,7 +580,7 @@ export default function MenuPage() {
           <EmptyState
             icon={FolderOpen}
             title="No products found"
-            description="Try adjusting your search keywords, category filters, or availability selection."
+            description="Try adjusting your search keywords, category filters, or availability selection"
           />
         </div>
       ) : (
@@ -595,7 +595,7 @@ export default function MenuPage() {
                   <div
                     key={item.id}
                     className={cn(
-                      'bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-xl p-4 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elevated)] transition-all flex flex-col justify-between group relative',
+                      'bg-[var(--brand-surface)] border border-[var(--brand-border)] hover:border-[var(--brand-primary)]/40 rounded-xl p-4 shadow-[var(--shadow-card)] transition-colors flex flex-col justify-between group relative',
                       isChecked && 'border-[var(--brand-primary)] ring-1 ring-[var(--brand-primary)]',
                     )}
                   >
@@ -620,21 +620,21 @@ export default function MenuPage() {
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 bg-[var(--brand-bg)] text-[var(--brand-text-muted)]">
+                          <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-[var(--brand-bg)] text-[var(--brand-text-muted)]">
                             <UtensilsCrossed className="h-6 w-6 stroke-[1.5]" />
-                            <span className="text-[11px] font-medium">No photo</span>
+                            <span className="text-xs font-medium">No photo</span>
                           </div>
                         )}
 
                         {item.category && (
-                          <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[var(--brand-surface)]/95 text-[var(--brand-primary-dark)] border border-[var(--brand-border)] shadow-xs">
+                          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--brand-surface)]/95 text-[var(--brand-primary-dark)] border border-[var(--brand-border)] shadow-xs">
                             {item.category}
                           </span>
                         )}
 
                         {isOutOfStock && (
                           <div className="absolute inset-0 bg-[var(--brand-text)]/45 flex items-center justify-center">
-                            <span className="bg-[var(--brand-surface)] border border-[var(--brand-border)] text-[var(--brand-text)] font-semibold px-3 py-1 rounded-md text-[11px]">
+                            <span className="bg-[var(--brand-surface)] border border-[var(--brand-border)] text-[var(--brand-text)] font-medium px-3 py-1 rounded-md text-xs">
                               Out of stock
                             </span>
                           </div>
@@ -642,17 +642,17 @@ export default function MenuPage() {
                       </div>
 
                       {/* Details */}
-                      <div className="flex flex-col gap-1.5">
+                      <div className="flex flex-col gap-2">
                         <div className="flex justify-between items-start gap-2">
                           <div className="min-w-0">
                             <h3
-                              className="font-heading font-semibold text-[var(--brand-text)] text-sm leading-snug line-clamp-2"
+                              className="font-heading font-medium text-[var(--brand-text)] text-sm leading-snug line-clamp-2"
                               title={item.name}
                             >
                               {item.name}
                             </h3>
                             {item.description && (
-                              <p className="text-xs text-[var(--brand-text-muted)] line-clamp-2 mt-0.5">
+                              <p className="text-xs text-[var(--brand-text-muted)] line-clamp-2 mt-1">
                                 {item.description}
                               </p>
                             )}
@@ -661,25 +661,25 @@ export default function MenuPage() {
                             <button
                               type="button"
                               onClick={() => openEditDrawer(item)}
-                              className="p-1.5 text-[var(--brand-text-muted)] hover:text-[var(--brand-text)] hover:bg-[var(--brand-bg)] rounded-lg transition-colors cursor-pointer"
+                              className="p-2 text-[var(--brand-text-muted)] hover:text-[var(--brand-text)] hover:bg-[var(--brand-bg)] rounded-lg transition-colors cursor-pointer"
                               title="Edit item"
                             >
-                              <Edit className="h-3.5 w-3.5" />
+                              <Edit className="h-4 w-4 stroke-[1.5]" />
                             </button>
                             <button
                               type="button"
                               onClick={() => triggerDelete(item.id)}
-                              className="p-1.5 text-[var(--brand-text-muted)] hover:text-[var(--status-danger)] hover:bg-[var(--status-danger-bg)] rounded-lg transition-colors cursor-pointer"
+                              className="p-2 text-[var(--brand-text-muted)] hover:text-[var(--status-danger)] hover:bg-[var(--status-danger-bg)] rounded-lg transition-colors cursor-pointer"
                               title="Delete item"
                             >
-                              <Trash2 className="h-3.5 w-3.5" />
+                              <Trash2 className="h-4 w-4 stroke-[1.5]" />
                             </button>
                           </div>
                         </div>
 
-                        <div className="text-base font-semibold text-[var(--brand-primary-dark)] tabular-nums mt-0.5">
+                        <div className="text-base font-medium text-[var(--brand-primary-dark)] tabular-nums">
                           {item.sizes && item.sizes.length > 0 && (
-                            <span className="text-[11px] text-[var(--brand-text-muted)] font-normal mr-1">
+                            <span className="text-xs text-[var(--brand-text-muted)] font-normal mr-1">
                               From
                             </span>
                           )}
@@ -767,7 +767,7 @@ export default function MenuPage() {
                 {(
                   [
                     { id: 'general', label: 'General', icon: Layers },
-                    { id: 'pricing', label: 'Pricing & Stock', icon: DollarSign },
+                    { id: 'pricing', label: 'Pricing & Stock', icon: IndianRupee },
                     { id: 'variants', label: 'Variants & Modifiers', icon: Settings2 },
                     { id: 'publishing', label: 'Publishing', icon: Calendar },
                   ] as const
@@ -928,7 +928,7 @@ export default function MenuPage() {
                   <div className="space-y-5">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block font-medium mb-1">Base price ($) *</label>
+                        <label className="block font-medium mb-1">Base price (₹) *</label>
                         <input
                           type="number"
                           step="0.01"
@@ -1038,7 +1038,7 @@ export default function MenuPage() {
                         <input
                           type="number"
                           step="0.01"
-                          placeholder="Price ($)"
+                          placeholder="Price (₹)"
                           value={newSizePrice}
                           onChange={(e) => setNewSizePrice(e.target.value)}
                           className="w-24 border border-[var(--brand-border)] rounded-lg p-2 bg-[var(--brand-surface)] tabular-nums"

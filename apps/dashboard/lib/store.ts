@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { MenuItem, Customer, Order, OrderStatus, RewardRule, RestaurantSettings, RewardHistory } from '../types';
 import { initialRewardRules, initialSettings } from '../mock/data';
 import { getAuthToken, clearSession, apiClient } from './api-client';
+import { formatPrice } from './utils';
 
 interface AppState {
   orders: Order[];
@@ -85,7 +86,7 @@ export const useStore = create<AppState>((set, get) => ({
       const newNotification = {
         id: `notif-${Date.now()}`,
         orderId: order.id,
-        message: `New order ${order.orderNumber} received ($${order.total.toFixed(2)})`,
+        message: `New order ${order.orderNumber} received (${formatPrice(order.total)})`,
         read: false,
         createdAt: new Date().toISOString()
       };

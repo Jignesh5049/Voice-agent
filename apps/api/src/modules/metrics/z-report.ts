@@ -10,6 +10,8 @@
  * PDF of a table is strictly harder to use for the one job it has.
  */
 
+import { STORE_TZ } from "../../common/store-time";
+
 export interface ZReportOrder {
   orderNumber: string;
   status: string;
@@ -168,7 +170,7 @@ export function renderZReportCsv(orders: ZReportOrder[], date: string, businessN
         o.orderNumber,
         Number.isNaN(when.getTime())
           ? ""
-          : when.toLocaleTimeString("en-AU", { timeZone: "Australia/Adelaide", hour12: false }),
+          : when.toLocaleTimeString("en-IN", { timeZone: STORE_TZ, hour12: false }),
         o.status,
         o.type,
         o.source === "AI" ? "AI (phone agent)" : (o.source ?? ""),

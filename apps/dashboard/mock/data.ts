@@ -8,7 +8,7 @@ export const initialRewardRules: RewardRule[] = [
   {
     id: 'rule-1',
     title: 'Complimentary Side',
-    description: 'Redeem for any signature side dish up to $10.00.',
+    description: 'Redeem for any signature side dish up to ₹10.00.',
     pointsRequired: 60,
     discountValue: 10.0,
     isActive: true,
@@ -24,15 +24,15 @@ export const initialRewardRules: RewardRule[] = [
   {
     id: 'rule-3',
     title: 'Complimentary Main Plate',
-    description: 'Redeem for a signature main plate up to $20.00.',
+    description: 'Redeem for a signature main plate up to ₹20.00.',
     pointsRequired: 150,
     discountValue: 20.0,
     isActive: true,
   },
   {
     id: 'rule-4',
-    title: '$30 Dining Credit',
-    description: 'Redeem for a $30.00 credit on any qualifying order.',
+    title: '₹30 Dining Credit',
+    description: 'Redeem for a ₹30.00 credit on any qualifying order.',
     pointsRequired: 220,
     discountValue: 30.0,
     isActive: true,

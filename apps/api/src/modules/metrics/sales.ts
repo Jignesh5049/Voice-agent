@@ -1,5 +1,5 @@
 import { shiftDay, STORE_TZ, storeDate, Timeframe } from "../../common/store-time";
-const hourFormatter = new Intl.DateTimeFormat("en-AU", {
+const hourFormatter = new Intl.DateTimeFormat("en-IN", {
   timeZone: STORE_TZ, hour: "numeric", hourCycle: "h23",
 });
 
@@ -20,7 +20,7 @@ export function revenueTrend(
     const key = timeframe === "12m" ? date.toISOString().slice(0, 7) : shiftDay(today, -i);
     const labelDate = new Date(`${key.length === 7 ? key + "-01" : key}T12:00:00Z`);
     buckets.set(key, {
-      date: labelDate.toLocaleDateString("en-AU", timeframe === "12m"
+      date: labelDate.toLocaleDateString("en-IN", timeframe === "12m"
         ? { timeZone: "UTC", month: "short", year: "2-digit" }
         : { timeZone: "UTC", day: "numeric", month: "short" }),
       revenue: 0, orders: 0,

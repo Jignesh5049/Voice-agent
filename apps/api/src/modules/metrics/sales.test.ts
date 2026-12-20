@@ -4,21 +4,21 @@ import { reportRange, previousReportRange, shiftDay, storeDate, storeDayBounds, 
 import { itemPerformance, percentageChange, revenueTrend } from "./sales";
 import { MetricsService } from "./metrics.service";
 
-describe("Adelaide trading calendar", () => {
-  it("switches days at Adelaide midnight, not UTC midnight", () => {
-    assert.equal(storeDate(new Date("2026-11-03T13:29:59Z")), "2026-11-03");
-    assert.equal(storeDate(new Date("2026-11-03T13:30:00Z")), "2026-11-04");
+describe("IST trading calendar", () => {
+  it("switches days at IST midnight, not UTC midnight", () => {
+    assert.equal(storeDate(new Date("2026-11-03T18:29:59Z")), "2026-11-03");
+    assert.equal(storeDate(new Date("2026-11-03T18:30:00Z")), "2026-11-04");
     const { start, end } = storeDayBounds("2026-11-04");
-    assert.equal(start.toISOString(), "2026-11-03T13:30:00.000Z");
-    assert.equal(end.toISOString(), "2026-11-04T13:30:00.000Z");
+    assert.equal(start.toISOString(), "2026-11-03T18:30:00.000Z");
+    assert.equal(end.toISOString(), "2026-11-04T18:30:00.000Z");
   });
 
-  it("handles both daylight saving transitions and winter offset", () => {
-    const spring = storeDayBounds("2026-10-04");
-    const autumn = storeDayBounds("2026-04-05");
-    assert.equal((spring.end.getTime() - spring.start.getTime()) / 3600000, 23);
-    assert.equal((autumn.end.getTime() - autumn.start.getTime()) / 3600000, 25);
-    assert.equal(storeDayBounds("2026-07-01").start.toISOString(), "2026-06-30T14:30:00.000Z");
+  it("uses fixed UTC+05:30 offset with no daylight saving", () => {
+    const oct = storeDayBounds("2026-10-04");
+    const apr = storeDayBounds("2026-04-05");
+    assert.equal((oct.end.getTime() - oct.start.getTime()) / 3600000, 24);
+    assert.equal((apr.end.getTime() - apr.start.getTime()) / 3600000, 24);
+    assert.equal(storeDayBounds("2026-07-01").start.toISOString(), "2026-06-30T18:30:00.000Z");
   });
 
   it("builds 7/30-day and 12-month windows across year boundaries", () => {
@@ -29,12 +29,12 @@ describe("Adelaide trading calendar", () => {
     assert.equal(storeDate(reportRange("12m", now).end), "2026-01-02");
   });
 
-  it("compares adjacent store-calendar periods across daylight saving", () => {
+  it("compares adjacent store-calendar periods in IST", () => {
     const now = new Date("2026-10-05T01:00:00Z");
     const previous = previousReportRange("today", now);
     assert.equal(storeDate(previous.start), "2026-10-04");
     assert.equal(storeDate(previous.end), "2026-10-05");
-    assert.equal((previous.end.getTime() - previous.start.getTime()) / 3600000, 23);
+    assert.equal((previous.end.getTime() - previous.start.getTime()) / 3600000, 24);
     for (const timeframe of ["7d", "30d", "12m"] as const) {
       assert.equal(previousReportRange(timeframe, now).end.getTime(), reportRange(timeframe, now).start.getTime());
     }
@@ -50,8 +50,8 @@ describe("sales calculations", () => {
     assert.equal(percentageChange(125, 100), 25);
   });
 
-  it("places sales into Adelaide daily and monthly buckets and keeps empty days", () => {
-    const orders = [{ createdAt: new Date("2025-12-31T14:00:00Z"), total: "12.50" }];
+  it("places sales into IST daily and monthly buckets and keeps empty days", () => {
+    const orders = [{ createdAt: new Date("2025-12-31T19:00:00Z"), total: "12.50" }];
     const now = new Date("2026-01-01T03:00:00Z");
     const daily = revenueTrend(orders, "7d", now);
     assert.equal(daily.length, 7);
@@ -65,7 +65,7 @@ describe("sales calculations", () => {
 
   it("uses recorded line totals, actual categories, and all 24 local hours", () => {
     const result = itemPerformance([{
-      createdAt: new Date("2026-11-03T13:35:00Z"),
+      createdAt: new Date("2026-11-03T18:35:00Z"),
       items: [
         { menuItemId: "burger", menuItemName: "Burger", quantity: 2, totalPrice: "27.50" },
         { menuItemId: "deleted", menuItemName: "Old item", quantity: 1, totalPrice: "5.00" },

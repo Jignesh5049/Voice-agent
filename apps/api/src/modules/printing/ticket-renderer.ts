@@ -83,8 +83,8 @@ function center(text: string, width: number): string {
 function formatTime(d: Date | string): string {
   const date = typeof d === "string" ? new Date(d) : d;
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleString("en-AU", {
-    timeZone: "Australia/Sydney",
+  return date.toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
     day: "2-digit",
     month: "2-digit",
     hour: "2-digit",
@@ -154,9 +154,9 @@ export function renderTicket(order: TicketOrder, width = 48, businessName = "KIT
     }
   }
 
-  out.push(pad("Subtotal", `$${money(order.subtotal)}`, width));
-  out.push(pad("Tax", `$${money(order.tax)}`, width));
-  out.push(pad("TOTAL", `$${money(order.total)}`, width));
+  out.push(pad("Subtotal", `Rs.${money(order.subtotal)}`, width));
+  out.push(pad("Tax", `Rs.${money(order.tax)}`, width));
+  out.push(pad("TOTAL", `Rs.${money(order.total)}`, width));
   out.push(center("PAY ON PICKUP", width));
   out.push("");
 

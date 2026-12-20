@@ -11,7 +11,7 @@ function makeHarness(seedRestaurants: Array<{ id: string; name: string; slug: st
   const emitted: Array<{ event: string; payload: any }> = [];
 
   for (const r of seedRestaurants) {
-    restaurants.set(r.id, { id: r.id, name: r.name, slug: r.slug, timezone: "Australia/Adelaide", createdAt: new Date() });
+    restaurants.set(r.id, { id: r.id, name: r.name, slug: r.slug, timezone: "Asia/Kolkata", createdAt: new Date() });
     if (r.branding) {
       brandings.set(r.id, { restaurantId: r.id, ...r.branding });
     }
@@ -33,7 +33,7 @@ function makeHarness(seedRestaurants: Array<{ id: string; name: string; slug: st
         return { ...match, branding: brandings.get(match.id) ?? null };
       },
       create: async ({ data }: any) => {
-        const created = { id: `rest-${restaurants.size + 1}`, timezone: "Australia/Adelaide", createdAt: new Date(), ...data };
+        const created = { id: `rest-${restaurants.size + 1}`, timezone: "Asia/Kolkata", createdAt: new Date(), ...data };
         restaurants.set(created.id, created);
         return { ...created, branding: null };
       },

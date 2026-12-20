@@ -77,7 +77,7 @@ export const DEFAULT_BRANDING: BrandingResponse = {
   supportPhone: null,
   address: null,
   customDomain: null,
-  timezone: "Australia/Adelaide",
+  timezone: "Asia/Kolkata",
 };
 
 const MAX_DATA_URI_BYTES = 512 * 1024;

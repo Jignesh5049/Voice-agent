@@ -29,7 +29,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
-import { FileSpreadsheet, DollarSign, ShoppingBag, Coins } from 'lucide-react';
+import { FileSpreadsheet, IndianRupee, ShoppingBag, Coins } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 
 const subscribe = () => () => {};
@@ -110,7 +110,7 @@ export default function AnalyticsPage() {
       }
 
       const rows: string[] = [
-        ['Order Number', 'Customer Name', 'Phone', 'Type', 'Total ($)', 'Status', 'Date', 'Time'].join(','),
+        ['Order Number', 'Customer Name', 'Phone', 'Type', 'Total (INR)', 'Status', 'Date', 'Time'].join(','),
       ];
 
       for (const order of orders) {
@@ -125,7 +125,7 @@ export default function AnalyticsPage() {
             csvCell(order.total),
             csvCell(order.status),
             csvCell(valid ? when.toLocaleDateString('en-CA', { timeZone }) : ''),
-            csvCell(valid ? when.toLocaleTimeString('en-AU', { timeZone, hour12: false }) : ''),
+            csvCell(valid ? when.toLocaleTimeString('en-IN', { timeZone, hour12: false }) : ''),
           ].join(','),
         );
       }
@@ -198,15 +198,15 @@ export default function AnalyticsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="font-heading text-xl font-semibold tracking-tight text-[var(--brand-text)]">
+          <h2 className="font-heading text-2xl font-medium text-[var(--brand-text)]">
             Performance analytics
           </h2>
-          <p className="text-xs text-[var(--brand-text-muted)] mt-0.5">
-            KPIs, trends, and CSV exports aligned to the selected period in {tzLabel} time.
+          <p className="text-xs text-[var(--brand-text-muted)] mt-1">
+            KPIs, trends, and CSV exports aligned to the selected period in {tzLabel} time
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-3">
           <div
             role="group"
             aria-label="Analytics timeframe"
@@ -226,7 +226,7 @@ export default function AnalyticsPage() {
                 onClick={() => setTimeframe(value)}
                 aria-pressed={timeframe === value}
                 className={cn(
-                  'px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer',
+                  'px-3 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer',
                   timeframe === value
                     ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
                     : 'text-[var(--brand-text-muted)] hover:text-[var(--brand-text)]',
@@ -241,9 +241,9 @@ export default function AnalyticsPage() {
             type="button"
             onClick={handleExportCSV}
             disabled={isExporting}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-dark)] text-[var(--brand-on-primary)] font-medium rounded-lg text-xs transition-colors shrink-0 disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-2 h-9 px-4 bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-dark)] text-[var(--brand-on-primary)] font-medium rounded-lg text-xs transition-colors shrink-0 disabled:opacity-50 cursor-pointer"
           >
-            <FileSpreadsheet className="h-3.5 w-3.5" />
+            <FileSpreadsheet className="h-4 w-4 stroke-[1.5]" />
             {isExporting ? 'Exporting…' : 'Export orders CSV'}
           </button>
         </div>
@@ -256,7 +256,7 @@ export default function AnalyticsPage() {
           value={formatPrice(stats.revenue)}
           trendLabel={comparisonLabel}
           trend={stats.revenueDiff ?? undefined}
-          icon={<DollarSign className="h-4 w-4" />}
+          icon={<IndianRupee className="h-4 w-4" />}
         />
         <StatCard
           title={`Orders (${periodLabel})`}
@@ -275,14 +275,14 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Charts Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Revenue Progression */}
-        <div className="bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-xl p-5 shadow-[var(--shadow-card)]">
+        <div className="bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-xl p-6 shadow-[var(--shadow-card)]">
           <div className="mb-4">
-            <h3 className="font-heading text-sm font-semibold text-[var(--brand-text)]">
+            <h3 className="font-heading text-sm font-medium text-[var(--brand-text)]">
               Revenue progression
             </h3>
-            <p className="text-xs text-[var(--brand-text-muted)] mt-0.5">
+            <p className="text-xs text-[var(--brand-text-muted)] mt-1">
               {timeframe === 'today' && `Gross revenue today (${tzLabel})`}
               {timeframe === '7d' && 'Daily gross revenue over the last 7 days'}
               {timeframe === '30d' && 'Daily gross revenue over the last 30 days'}
@@ -291,7 +291,7 @@ export default function AnalyticsPage() {
           </div>
           <div className="h-72 w-full text-xs font-mono tabular-nums">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={revenueTrend} margin={{ top: 10, right: 10, left: -16, bottom: 0 }}>
+              <AreaChart data={revenueTrend} margin={{ top: 12, right: 20, left: 4, bottom: 0 }}>
                 <defs>
                   <linearGradient id="analyticsRevenueGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor={branding.primaryColor} stopOpacity={0.2} />
@@ -299,8 +299,8 @@ export default function AnalyticsPage() {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke={branding.borderColor} vertical={false} />
-                <XAxis dataKey="date" stroke={branding.textSecondaryColor} axisLine={false} tickLine={false} />
-                <YAxis stroke={branding.textSecondaryColor} axisLine={false} tickLine={false} />
+                <XAxis dataKey="date" stroke={branding.textSecondaryColor} axisLine={false} tickLine={false} tick={{ fontSize: 12 }} />
+                <YAxis stroke={branding.textSecondaryColor} axisLine={false} tickLine={false} width={56} tickFormatter={(v) => `₹${v}`} tick={{ fontSize: 12 }} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: branding.surfaceColor,
@@ -312,7 +312,7 @@ export default function AnalyticsPage() {
                 <Area
                   type="monotone"
                   dataKey="revenue"
-                  name="Revenue ($)"
+                  name="Revenue (₹)"
                   stroke={branding.primaryColor}
                   strokeWidth={2}
                   fillOpacity={1}
@@ -324,25 +324,26 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Peak Operating Hours */}
-        <div className="bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-xl p-5 shadow-[var(--shadow-card)]">
+        <div className="bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-xl p-6 shadow-[var(--shadow-card)]">
           <div className="mb-4">
-            <h3 className="font-heading text-sm font-semibold text-[var(--brand-text)]">
+            <h3 className="font-heading text-sm font-medium text-[var(--brand-text)]">
               Peak operating hours
             </h3>
-            <p className="text-xs text-[var(--brand-text-muted)] mt-0.5">
+            <p className="text-xs text-[var(--brand-text-muted)] mt-1">
               Non-cancelled orders by hour ({tzLabel})
             </p>
           </div>
           <div className="h-72 w-full text-xs font-mono tabular-nums">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={peakHours} margin={{ top: 10, right: 10, left: -16, bottom: 0 }}>
+              <BarChart data={peakHours} margin={{ top: 12, right: 20, left: 4, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={branding.borderColor} vertical={false} />
-                <XAxis dataKey="hour" stroke={branding.textSecondaryColor} axisLine={false} tickLine={false} />
+                <XAxis dataKey="hour" stroke={branding.textSecondaryColor} axisLine={false} tickLine={false} tick={{ fontSize: 12 }} />
                 <YAxis
                   stroke={branding.textSecondaryColor}
                   axisLine={false}
                   tickLine={false}
                   allowDecimals={false}
+                  tick={{ fontSize: 12 }}
                 />
                 <Tooltip
                   contentStyle={{
@@ -364,18 +365,18 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Category Performance */}
-        <div className="bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-xl p-5 shadow-[var(--shadow-card)] flex flex-col justify-between">
+        <div className="bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-xl p-6 shadow-[var(--shadow-card)] flex flex-col justify-between">
           <div className="mb-4">
-            <h3 className="font-heading text-sm font-semibold text-[var(--brand-text)]">
+            <h3 className="font-heading text-sm font-medium text-[var(--brand-text)]">
               Category performance
             </h3>
-            <p className="text-xs text-[var(--brand-text-muted)] mt-0.5">
+            <p className="text-xs text-[var(--brand-text-muted)] mt-1">
               Items sold by menu category in the selected period
             </p>
           </div>
           <div className="h-72 w-full text-xs flex flex-col md:flex-row items-center justify-center">
             {categorySales.length === 0 ? (
-              <div className="text-[var(--brand-text-muted)]">No sales recorded in this period.</div>
+              <div className="text-[var(--brand-text-muted)]">No sales recorded in this period</div>
             ) : (
               <>
                 <div className="h-56 w-56 shrink-0">
@@ -429,25 +430,26 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Order Volume */}
-        <div className="bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-xl p-5 shadow-[var(--shadow-card)]">
+        <div className="bg-[var(--brand-surface)] border border-[var(--brand-border)] rounded-xl p-6 shadow-[var(--shadow-card)]">
           <div className="mb-4">
-            <h3 className="font-heading text-sm font-semibold text-[var(--brand-text)]">
+            <h3 className="font-heading text-sm font-medium text-[var(--brand-text)]">
               Order volume
             </h3>
-            <p className="text-xs text-[var(--brand-text-muted)] mt-0.5">
+            <p className="text-xs text-[var(--brand-text-muted)] mt-1">
               Non-cancelled orders across the selected period
             </p>
           </div>
           <div className="h-72 w-full text-xs font-mono tabular-nums">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={revenueTrend} margin={{ top: 10, right: 10, left: -16, bottom: 0 }}>
+              <BarChart data={revenueTrend} margin={{ top: 12, right: 20, left: 4, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={branding.borderColor} vertical={false} />
-                <XAxis dataKey="date" stroke={branding.textSecondaryColor} axisLine={false} tickLine={false} />
+                <XAxis dataKey="date" stroke={branding.textSecondaryColor} axisLine={false} tickLine={false} tick={{ fontSize: 12 }} />
                 <YAxis
                   stroke={branding.textSecondaryColor}
                   axisLine={false}
                   tickLine={false}
                   allowDecimals={false}
+                  tick={{ fontSize: 12 }}
                 />
                 <Tooltip
                   contentStyle={{

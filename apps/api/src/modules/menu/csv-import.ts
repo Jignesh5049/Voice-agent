@@ -145,19 +145,19 @@ export function parseCsv(input: string): string[][] {
 /**
  * Money parsing, deliberately strict.
  *
- * Accepts "10", "10.5", "$10.50", " 12.00 ". Rejects "ten", "1.2.3", negatives
+ * Accepts "10", "10.5", "₹250.00", "Rs. 250", "$10.50", " 12.00 ". Rejects "ten", "1.2.3", negatives
  * and anything with more than two decimals — a price that silently rounds is a
  * price the customer is charged wrongly.
  */
 export function parsePrice(raw: string): { value: number } | { error: string } {
-  const cleaned = String(raw ?? "").trim().replace(/^\$/, "").replace(/,/g, "");
+  const cleaned = String(raw ?? "").trim().replace(/^(?:₹|Rs\.?\s*|\$)/i, "").replace(/,/g, "");
   if (cleaned === "") return { error: "price is required" };
   if (!/^\d+(\.\d{1,2})?$/.test(cleaned)) {
     return { error: `"${raw}" is not a valid price (expected e.g. 10 or 10.50)` };
   }
   const value = Number(cleaned);
   if (!Number.isFinite(value)) return { error: `"${raw}" is not a valid price` };
-  if (value > 1000) return { error: `price ${value} looks wrong — over $1000` };
+  if (value > 100000) return { error: `price ${value} looks wrong — over ₹100000` };
   return { value };
 }
 

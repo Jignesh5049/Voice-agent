@@ -29,9 +29,9 @@ describe("renderTicket", () => {
     // The voice agent used to read "$10 subtotal" then "$10.80 total" with no
     // explanation. The kitchen copy must show where the difference comes from.
     const t = renderTicket(baseOrder);
-    assert.match(t, /Subtotal\s+\$10\.00/);
-    assert.match(t, /Tax\s+\$0\.80/);
-    assert.match(t, /TOTAL\s+\$10\.80/);
+    assert.match(t, /Subtotal\s+Rs\.10\.00/);
+    assert.match(t, /Tax\s+Rs\.0\.80/);
+    assert.match(t, /TOTAL\s+Rs\.10\.80/);
   });
 
   it("never exceeds the configured paper width", () => {

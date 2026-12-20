@@ -155,7 +155,7 @@ export function calculateCartTotals(items: Array<{ price: number; quantity: numb
   const roundedSubtotal = Math.round(subtotal * 100) / 100;
   return {
     subtotal: roundedSubtotal,
-    formattedSubtotal: `$${roundedSubtotal.toFixed(2)}`,
+    formattedSubtotal: `₹${roundedSubtotal.toFixed(2)}`,
   };
 }
 
@@ -597,7 +597,7 @@ async function buildLiveCartSummaryWithMenu(conversationId: string) {
         itemsCount: 0,
         items: [],
         subtotal: 0,
-        formattedSubtotal: "$0.00",
+        formattedSubtotal: "₹0.00",
         speechSummary: "Your cart is currently empty.",
       },
       // No menu was fetched on this path. Every caller that needs the map
@@ -715,7 +715,7 @@ async function lookupCustomerInfo(phone: string) {
         preferences = { favoriteItems: [], lastOrder: null, preferredPayment: null };
         if (list.length > 0) {
           const last = list[0];
-          preferences.lastOrder = `${last.orderNumber} - $${last.totalAmount}`;
+          preferences.lastOrder = `${last.orderNumber} - ₹${last.totalAmount}`;
           preferences.preferredPayment = last.paymentMethod || null;
 
           const itemCounts: Record<string, number> = {};
@@ -1572,7 +1572,7 @@ export const voiceTools = [
                   ? "A confirmation text is on its way to " + phone
                   : `No confirmation text will be sent (${order.smsSkippedReason || "unavailable"}).`,
                 speechReceipt:
-                  `Order confirmed. Your total is $${finalTotalNum.toFixed(2)}, ` +
+                  `Order confirmed. Your total is ₹${finalTotalNum.toFixed(2)}, ` +
                   `to pay on pickup. It'll be ready in about 15 to 20 minutes` +
                   (order.smsWillSend
                     ? `, and I've sent you a confirmation text with your order number.`

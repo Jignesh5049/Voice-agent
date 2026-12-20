@@ -254,7 +254,7 @@ export class PrintingService {
       }
 
       printer.alignCenter();
-      printer.print(`${config.restaurantName.toUpperCase()} test print\n${new Date().toLocaleString("en-AU")}\n`);
+      printer.print(`${config.restaurantName.toUpperCase()} test print\n${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}\n`);
       printer.cut();
       await printer.execute();
       return { ok: true };

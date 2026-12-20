@@ -17,7 +17,7 @@ export class MetricsService {
   /**
    * End-of-day report for one trading day, as CSV.
    *
-   * The day is bounded in Australia/Adelaide. UTC midnight falls during the
+   * The day is bounded in Asia/Kolkata (IST). UTC midnight falls during the
    * local trading day, so UTC windows do not reconcile against the local till.
    */
   async getZReportCsv(dateStr?: string, restaurantId?: string | null): Promise<{ csv: string; filename: string }> {

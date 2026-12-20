@@ -144,17 +144,17 @@ export default function CustomerManagementPage() {
   return (
     <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-[var(--brand-bg)]">
       <div>
-        <h2 className="font-heading text-xl font-semibold text-[var(--brand-text)] tracking-tight">
+        <h2 className="font-heading text-2xl font-medium text-[var(--brand-text)]">
           Customers &amp; SMS
         </h2>
-        <p className="text-xs text-[var(--brand-text-muted)] mt-0.5">
-          Look up an individual guest by full mobile number or send segmented loyalty campaigns.
+        <p className="text-xs text-[var(--brand-text-muted)] mt-1">
+          Look up an individual guest by full mobile number or send segmented loyalty campaigns
         </p>
       </div>
 
       {/* Privacy Notice */}
-      <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[var(--brand-surface)] border border-[var(--brand-border)]">
-        <Info className="h-4 w-4 text-[var(--brand-primary)] shrink-0 mt-0.5" />
+      <div className="flex items-start gap-3 p-4 rounded-xl bg-[var(--brand-surface)] border border-[var(--brand-border)]">
+        <Info className="h-4 w-4 stroke-[1.5] text-[var(--brand-text-muted)] shrink-0 mt-0.5" />
         <p className="text-xs text-[var(--brand-text-muted)] leading-relaxed">
           Customer records are privacy-protected and not browsable as a directory. Individual lookup requires an exact
           phone number, and group broadcasts operate on aggregate audience counts.
@@ -174,13 +174,13 @@ export default function CustomerManagementPage() {
               type="button"
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                'flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer',
+                'flex items-center gap-2 px-4 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer',
                 activeTab === tab.id
                   ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
                   : 'text-[var(--brand-text-muted)] hover:text-[var(--brand-text)] hover:bg-[var(--brand-bg)]',
               )}
             >
-              <Icon className="h-3.5 w-3.5" />
+              <Icon className="h-4 w-4 stroke-[1.5]" />
               {tab.label}
             </button>
           );
@@ -189,63 +189,63 @@ export default function CustomerManagementPage() {
 
       {/* Individual Lookup */}
       {activeTab === 'lookup' && (
-        <div className="grid gap-5 lg:grid-cols-2 items-start">
-          <div className="bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] p-5 shadow-[var(--shadow-card)]">
-            <h3 className="font-heading text-sm font-semibold text-[var(--brand-text)] mb-1">
+        <div className="grid gap-4 lg:grid-cols-2 items-start">
+          <div className="bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] p-6 shadow-[var(--shadow-card)]">
+            <h3 className="font-heading text-sm font-medium text-[var(--brand-text)] mb-1">
               Find a customer
             </h3>
             <p className="text-xs text-[var(--brand-text-muted)] mb-4">
-              Enter the full mobile number including country code.
+              Enter the full mobile number including country code
             </p>
 
             <form onSubmit={handleLookup} className="flex flex-col sm:flex-row gap-2">
               <div className="relative flex-1">
-                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--brand-text-muted)]" />
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 stroke-[1.5] text-[var(--brand-text-muted)]" />
                 <input
                   value={phoneInput}
                   onChange={(e) => setPhoneInput(e.target.value)}
                   placeholder="+61412345678"
                   inputMode="tel"
-                  className="w-full pl-9 pr-3 py-2 rounded-lg border border-[var(--brand-border)] bg-[var(--brand-bg)]/45 focus:bg-[var(--brand-surface)] text-xs text-[var(--brand-text)]"
+                  className="w-full h-9 pl-9 pr-3 rounded-lg border border-[var(--brand-border)] bg-[var(--brand-bg)]/45 focus:bg-[var(--brand-surface)] text-sm text-[var(--brand-text)]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={lookupMutation.isPending || !phoneInput.trim()}
-                className="px-4 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-dark)] text-[var(--brand-on-primary)] font-medium rounded-lg text-xs disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="h-9 px-4 bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-dark)] text-[var(--brand-on-primary)] font-medium rounded-lg text-xs disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 {lookupMutation.isPending ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <Loader2 className="h-4 w-4 stroke-[1.5] animate-spin" />
                 ) : (
-                  <Search className="h-3.5 w-3.5" />
+                  <Search className="h-4 w-4 stroke-[1.5]" />
                 )}
                 Look up
               </button>
             </form>
 
             {lookupError && (
-              <p className="mt-3 text-xs text-[var(--status-danger)] flex items-center gap-1.5">
-                <ShieldAlert className="h-3.5 w-3.5" />
+              <p className="mt-3 text-xs text-[var(--status-danger)] flex items-center gap-2">
+                <ShieldAlert className="h-4 w-4 stroke-[1.5]" />
                 {lookupError}
               </p>
             )}
           </div>
 
           {profile && (
-            <div className="bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] p-5 shadow-[var(--shadow-card)] space-y-4">
+            <div className="bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] p-6 shadow-[var(--shadow-card)] space-y-4">
               <div>
-                <h3 className="font-heading text-base font-semibold text-[var(--brand-text)]">
+                <h3 className="font-heading text-base font-medium text-[var(--brand-text)]">
                   {profile.name}
                 </h3>
-                <p className="text-xs text-[var(--brand-text-muted)] font-mono mt-0.5">{profile.phone}</p>
+                <p className="text-xs text-[var(--brand-text-muted)] font-mono mt-1">{profile.phone}</p>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="p-3 rounded-lg bg-[var(--brand-bg)]/60 border border-[var(--brand-border)]">
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--brand-text-muted)]">
-                    <Award className="h-3.5 w-3.5 text-[var(--brand-primary)]" /> Loyalty points
+                  <div className="flex items-center gap-2 text-xs font-medium text-[var(--brand-text-muted)]">
+                    <Award className="h-4 w-4 stroke-[1.5] text-[var(--brand-text-muted)]" /> Loyalty points
                   </div>
-                  <p className="text-lg font-semibold text-[var(--brand-text)] mt-1 tabular-nums">
+                  <p className="text-lg font-medium text-[var(--brand-text)] mt-1 tabular-nums">
                     {profile.loyaltyPoints === null ? (
                       <span className="text-xs font-medium text-[var(--brand-text-muted)]">No account</span>
                     ) : (
@@ -254,10 +254,10 @@ export default function CustomerManagementPage() {
                   </p>
                 </div>
                 <div className="p-3 rounded-lg bg-[var(--brand-bg)]/60 border border-[var(--brand-border)]">
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--brand-text-muted)]">
-                    <ShoppingBag className="h-3.5 w-3.5 text-[var(--brand-primary)]" /> Orders
+                  <div className="flex items-center gap-2 text-xs font-medium text-[var(--brand-text-muted)]">
+                    <ShoppingBag className="h-4 w-4 stroke-[1.5] text-[var(--brand-text-muted)]" /> Orders
                   </div>
-                  <p className="text-lg font-semibold text-[var(--brand-text)] mt-1 tabular-nums">
+                  <p className="text-lg font-medium text-[var(--brand-text)] mt-1 tabular-nums">
                     {profile.orderCount}
                   </p>
                 </div>
@@ -286,7 +286,7 @@ export default function CustomerManagementPage() {
                   <p className="font-medium">{profile.smsStatus}</p>
                   {profile.smsOptOut && profile.smsOptOutAt && (
                     <p className="mt-0.5 opacity-85">
-                      Opted out {new Date(profile.smsOptOutAt).toLocaleDateString('en-AU')}. They can
+                      Opted out {new Date(profile.smsOptOutAt).toLocaleDateString('en-IN')}. They can
                       re-subscribe by replying START.
                     </p>
                   )}
@@ -328,16 +328,16 @@ export default function CustomerManagementPage() {
 
       {/* Bulk by Loyalty */}
       {activeTab === 'bulk' && (
-        <div className="grid gap-5 lg:grid-cols-2 items-start">
-          <div className="bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] p-5 shadow-[var(--shadow-card)]">
-            <h3 className="font-heading text-sm font-semibold text-[var(--brand-text)] mb-1">
+        <div className="grid gap-4 lg:grid-cols-2 items-start">
+          <div className="bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] p-6 shadow-[var(--shadow-card)]">
+            <h3 className="font-heading text-sm font-medium text-[var(--brand-text)] mb-1">
               Choose an audience
             </h3>
             <p className="text-xs text-[var(--brand-text-muted)] mb-4">
               Filter by loyalty balance. Only matching counts and delivery eligibility are displayed.
             </p>
 
-            <div className="flex flex-wrap gap-1.5 mb-4">
+            <div className="flex flex-wrap gap-2 mb-4">
               {SEGMENTS.map((s) => (
                 <button
                   key={s.label}
@@ -372,7 +372,7 @@ export default function CustomerManagementPage() {
                   }}
                   inputMode="numeric"
                   placeholder="Any"
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--brand-border)] bg-[var(--brand-bg)]/45 focus:bg-[var(--brand-surface)] text-xs tabular-nums"
+                  className="w-full h-9 px-3 rounded-lg border border-[var(--brand-border)] bg-[var(--brand-bg)]/45 focus:bg-[var(--brand-surface)] text-sm tabular-nums"
                 />
               </div>
               <div>
@@ -387,7 +387,7 @@ export default function CustomerManagementPage() {
                   }}
                   inputMode="numeric"
                   placeholder="Any"
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--brand-border)] bg-[var(--brand-bg)]/45 focus:bg-[var(--brand-surface)] text-xs tabular-nums"
+                  className="w-full h-9 px-3 rounded-lg border border-[var(--brand-border)] bg-[var(--brand-bg)]/45 focus:bg-[var(--brand-surface)] text-sm tabular-nums"
                 />
               </div>
             </div>
@@ -396,51 +396,51 @@ export default function CustomerManagementPage() {
               type="button"
               onClick={handleLoadAudience}
               disabled={audienceMutation.isPending}
-              className="mt-4 w-full py-2.5 border border-[var(--brand-border)] bg-[var(--brand-surface)] hover:bg-[var(--brand-bg)] text-[var(--brand-text)] font-medium rounded-lg text-xs disabled:opacity-50 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="mt-4 w-full h-9 border border-[var(--brand-border)] bg-[var(--brand-surface)] hover:bg-[var(--brand-bg)] text-[var(--brand-text)] font-medium rounded-lg text-xs disabled:opacity-50 flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               {audienceMutation.isPending ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <Loader2 className="h-4 w-4 stroke-[1.5] animate-spin" />
               ) : (
-                <Users className="h-3.5 w-3.5" />
+                <Users className="h-4 w-4 stroke-[1.5]" />
               )}
               Count matching customers
             </button>
           </div>
 
-          <div className="bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] p-5 shadow-[var(--shadow-card)]">
+          <div className="bg-[var(--brand-surface)] rounded-xl border border-[var(--brand-border)] p-6 shadow-[var(--shadow-card)]">
             {!audience ? (
               <div className="flex flex-col items-center justify-center text-center py-10">
-                <MessageSquare className="h-7 w-7 text-[var(--brand-secondary)] mb-2.5" />
+                <MessageSquare className="h-6 w-6 stroke-[1.5] text-[var(--brand-text-muted)] mb-3" />
                 <p className="text-xs text-[var(--brand-text-muted)]">
-                  Select a loyalty segment and calculate audience reach to compose a campaign.
+                  Select a loyalty segment and calculate audience reach to compose a campaign
                 </p>
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="grid grid-cols-3 gap-2.5 tabular-nums">
+                <div className="grid grid-cols-3 gap-3 tabular-nums">
                   <div className="p-3 rounded-lg bg-[var(--brand-bg)]/60 border border-[var(--brand-border)] text-center">
-                    <p className="text-lg font-semibold text-[var(--brand-text)]">{audience.matched}</p>
-                    <p className="text-[11px] font-medium text-[var(--brand-text-muted)]">Matched</p>
+                    <p className="text-lg font-medium text-[var(--brand-text)]">{audience.matched}</p>
+                    <p className="text-xs font-medium text-[var(--brand-text-muted)]">Matched</p>
                   </div>
                   <div className="p-3 rounded-lg bg-[var(--status-success-bg)] border border-[var(--status-success-border)] text-center">
-                    <p className="text-lg font-semibold text-[var(--status-success)]">{audience.reachable}</p>
-                    <p className="text-[11px] font-medium text-[var(--status-success)]">Reachable</p>
+                    <p className="text-lg font-medium text-[var(--status-success)]">{audience.reachable}</p>
+                    <p className="text-xs font-medium text-[var(--status-success)]">Reachable</p>
                   </div>
                   <div className="p-3 rounded-lg bg-[var(--status-danger-bg)] border border-[var(--status-danger-border)] text-center">
-                    <p className="text-lg font-semibold text-[var(--status-danger)]">{audience.optedOut}</p>
-                    <p className="text-[11px] font-medium text-[var(--status-danger)]">Opted out</p>
+                    <p className="text-lg font-medium text-[var(--status-danger)]">{audience.optedOut}</p>
+                    <p className="text-xs font-medium text-[var(--status-danger)]">Opted out</p>
                   </div>
                 </div>
 
                 {audience.matched !== audience.reachable && (
-                  <p className="text-[11px] text-[var(--brand-text-muted)] leading-relaxed">
+                  <p className="text-xs text-[var(--brand-text-muted)] leading-relaxed">
                     {audience.matched - audience.reachable} of {audience.matched} will be skipped because
                     they opted out or do not have a mobile number.
                   </p>
                 )}
 
                 <div>
-                  <label className="block text-xs font-medium text-[var(--brand-text)] mb-1.5">
+                  <label className="block text-xs font-medium text-[var(--brand-text)] mb-2">
                     Campaign message
                   </label>
                   <textarea
@@ -448,10 +448,10 @@ export default function CustomerManagementPage() {
                     onChange={(e) => setBulkMessage(e.target.value)}
                     rows={4}
                     placeholder="Write your promotional update…"
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--brand-border)] bg-[var(--brand-bg)]/45 focus:bg-[var(--brand-surface)] text-xs resize-none"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--brand-border)] bg-[var(--brand-bg)]/45 focus:bg-[var(--brand-surface)] text-sm resize-none"
                   />
-                  <p className="mt-1 text-[11px] text-[var(--brand-text-muted)]">
-                    &ldquo;Reply STOP to opt out.&rdquo; is appended automatically.
+                  <p className="mt-1 text-xs text-[var(--brand-text-muted)]">
+                    &ldquo;Reply STOP to opt out.&rdquo; is appended automatically
                   </p>
                 </div>
 
@@ -459,12 +459,12 @@ export default function CustomerManagementPage() {
                   type="button"
                   onClick={handleSendBulk}
                   disabled={audience.reachable === 0 || !bulkMessage.trim() || sendBulkMutation.isPending}
-                  className="w-full py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-dark)] text-[var(--brand-on-primary)] font-medium rounded-lg text-xs disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="w-full h-9 bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-dark)] text-[var(--brand-on-primary)] font-medium rounded-lg text-xs disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   {sendBulkMutation.isPending ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <Loader2 className="h-4 w-4 stroke-[1.5] animate-spin" />
                   ) : (
-                    <Send className="h-3.5 w-3.5" />
+                    <Send className="h-4 w-4 stroke-[1.5]" />
                   )}
                   Send to {audience.reachable} customer{audience.reachable === 1 ? '' : 's'}
                 </button>

@@ -64,15 +64,15 @@ export const DEFAULT_BRANDING: BrandingConfig = {
   fontHeading: 'Plus Jakarta Sans',
   fontBody: 'Inter',
   loginHeadline: 'Sign in to your workspace',
-  loginSubtitle: 'Enter your operator credentials to manage live orders, menus, and store settings.',
+  loginSubtitle: 'Enter your operator credentials to manage live orders, menus, and store settings',
   loginBannerUrl: null,
-  dashboardWelcome: "Live operational overview and today's service metrics.",
+  dashboardWelcome: "Live operational overview and today's service metrics",
   footerText: 'Restaurant Operations Platform',
   supportEmail: null,
   supportPhone: null,
   address: null,
   customDomain: null,
-  timezone: 'Australia/Adelaide',
+  timezone: 'Asia/Kolkata',
 };
 
 export const FONT_STACKS: Record<AllowedFont, string> = {

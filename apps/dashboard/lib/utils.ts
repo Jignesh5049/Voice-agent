@@ -5,13 +5,15 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const DEFAULT_LOCALE = 'en-AU';
-export const DEFAULT_TIMEZONE = 'Australia/Adelaide';
+export const DEFAULT_LOCALE = 'en-IN';
+export const DEFAULT_TIMEZONE = 'Asia/Kolkata';
+export const CURRENCY_LOCALE = 'en-IN';
+export const CURRENCY_CODE = 'INR';
 
 export function formatPrice(value: number): string {
-  return new Intl.NumberFormat(DEFAULT_LOCALE, {
+  return new Intl.NumberFormat(CURRENCY_LOCALE, {
     style: 'currency',
-    currency: 'AUD',
+    currency: CURRENCY_CODE,
   }).format(value);
 }
 
@@ -47,6 +49,7 @@ export function getLocalISODate(date: Date = new Date(), timeZone = DEFAULT_TIME
 
 export function formatTimezoneLabel(timeZone?: string | null): string {
   if (!timeZone) return 'store local';
+  if (timeZone === 'Asia/Kolkata' || timeZone === 'Asia/Calcutta') return 'IST';
   const segment = timeZone.split('/').pop() || timeZone;
   return segment.replace(/_/g, ' ');
 }

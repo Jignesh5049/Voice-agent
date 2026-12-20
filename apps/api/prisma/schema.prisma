@@ -233,7 +233,7 @@ model Restaurant {
   closesAt      String?
   /// Shown to callers when closed, e.g. "We're closed for a public holiday".
   statusMessage String?
-  timezone      String   @default("Australia/Adelaide")
+  timezone      String   @default("Asia/Kolkata")
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 

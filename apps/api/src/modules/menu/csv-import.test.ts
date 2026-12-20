@@ -48,12 +48,15 @@ describe("parsePrice", () => {
   it("accepts sensible money", () => {
     assert.deepEqual(parsePrice("10"), { value: 10 });
     assert.deepEqual(parsePrice("10.50"), { value: 10.5 });
+    assert.deepEqual(parsePrice(" ₹120.00 "), { value: 120 });
+    assert.deepEqual(parsePrice("Rs. 250"), { value: 250 });
     assert.deepEqual(parsePrice(" $12.00 "), { value: 12 });
-    // Thousands separators are stripped so "1,000" parses rather than failing
+    assert.deepEqual(parsePrice("1,200"), { value: 1200 });
+    // Thousands separators are stripped so "150,000" parses rather than failing
     // as "not a number" — it then hits the plausibility cap below, which gives
     // a far more useful error than a parse failure.
-    assert.ok("error" in parsePrice("1,200"));
-    assert.match((parsePrice("1,200") as { error: string }).error, /over \$1000/);
+    assert.ok("error" in parsePrice("150,000"));
+    assert.match((parsePrice("150,000") as { error: string }).error, /over ₹100000/);
   });
 
   it("rejects anything that would silently round or mean nothing", () => {
@@ -64,9 +67,9 @@ describe("parsePrice", () => {
   });
 
   it("flags an implausible price rather than importing it", () => {
-    // A misplaced decimal turning $12.50 into $1250 should be caught here, not
+    // A misplaced decimal turning ₹125.00 into ₹125000+ should be caught here, not
     // discovered by a customer.
-    assert.ok("error" in parsePrice("5000"));
+    assert.ok("error" in parsePrice("500000"));
   });
 });
 

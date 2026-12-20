@@ -274,7 +274,7 @@ export const workflowTools = [
 
       const brief = {
         date: new Date().toISOString().split("T")[0],
-        headline: `Daily Brief: $${metrics?.totalRevenue || 0} Total Revenue across ${list.length} orders`,
+        headline: `Daily Brief: ₹${metrics?.totalRevenue || 0} Total Revenue across ${list.length} orders`,
         metrics: {
           revenue: metrics?.totalRevenue || 0,
           ordersCount: list.length,

@@ -4,9 +4,9 @@
 export const appConfig = {
   name: "Restaurant Operations Platform",
   description: "White-label restaurant management and ordering platform",
-  timezone: "Australia/Adelaide",
-  currency: "AUD",
-  country: "AU",
+  timezone: "Asia/Kolkata",
+  currency: "INR",
+  country: "IN",
 } as const;
 
 export type AppConfig = typeof appConfig;
