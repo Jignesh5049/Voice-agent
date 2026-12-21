@@ -9,7 +9,7 @@ A standalone, bare React Native app for the Voice-agent restaurant staff dashboa
 3. From `mobile-admin/`, run `npm ci`, then `npm start`.
 4. In another terminal in `mobile-admin/`, run `npm run android`. For iOS on macOS, run `bundle install`, then `cd ios && bundle exec pod install`, then run `npm run ios` from `mobile-admin/`.
 
-In debug builds, an Android emulator reaches the local API via `http://10.0.2.2:3000/api/v1` and an iOS simulator uses `http://localhost:3000/api/v1`. For an Android device on USB, run `adb reverse tcp:3000 tcp:3000` and change `DEVELOPMENT_API_ANDROID` in `src/config.ts` to `http://localhost:3000/api/v1`.
+In debug builds, Android automatically detects emulators (`http://10.0.2.2:3000/api/v1`) and physical devices (`http://localhost:3000/api/v1`), while an iOS simulator uses `http://localhost:3000/api/v1`. For an Android device on USB, run `adb reverse tcp:3000 tcp:3000`.
 
 For a production-connected build, set `PRODUCTION_API` in `src/config.ts` to your approved HTTPS API ending in `/api/v1` (the API origin, not the dashboard). Release mode rejects unset or non-HTTPS endpoints. The URL is build-time and is not editable at login. Keep credentials and signing materials out of Git; release signing is not provisioned. Android uses the Gradle-generated local debug key only for the debug variant.
 
