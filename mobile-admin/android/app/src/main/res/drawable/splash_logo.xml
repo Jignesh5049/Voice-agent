@@ -1,0 +1,34 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Champagne rounded badge sized to match the JS splash emblem (~92dp) on Android 12+ -->
+    <path
+        android:fillColor="#D6BDA5"
+        android:pathData="M44,34h20a10,10 0 0 1 10,10v20a10,10 0 0 1 -10,10h-20a10,10 0 0 1 -10,-10v-20a10,10 0 0 1 10,-10z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#59542B35"
+        android:strokeWidth="1.2"
+        android:pathData="M44.5,36.2h19a8.3,8.3 0 0 1 8.3,8.3v19a8.3,8.3 0 0 1 -8.3,8.3h-19a8.3,8.3 0 0 1 -8.3,-8.3v-19a8.3,8.3 0 0 1 8.3,-8.3z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#542B35"
+        android:strokeWidth="1.9"
+        android:pathData="M54,44a10,10 0 1 0 0,20a10,10 0 1 0 0,-20z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#8C542B35"
+        android:strokeWidth="1.65"
+        android:pathData="M54,48.2a5.8,5.8 0 1 0 0,11.6a5.8,5.8 0 1 0 0,-11.6z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#542B35"
+        android:strokeWidth="1.75"
+        android:strokeLineCap="round"
+        android:pathData="M54,41.5v3.2M54,63.3v3.2M41.5,54h3.2M63.3,54h3.2" />
+    <path
+        android:fillColor="#542B35"
+        android:pathData="M54,52a2,2 0 1 0 0,4a2,2 0 1 0 0,-4z" />
+</vector>

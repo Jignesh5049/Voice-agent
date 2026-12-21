@@ -10,8 +10,8 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { AlertCircle, type LucideIcon } from 'lucide-react-native';
+import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { cardShadow, monoFont, radii, type ThemePalette } from '../theme';
-import { getInitials } from '../utils';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger' | 'ghost';
 
@@ -310,39 +310,72 @@ export function BrandMark({
   variant = 'light',
   theme,
 }: {
-  businessName: string;
-  size?: 'sm' | 'md' | 'lg';
+  businessName?: string;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   variant?: 'light' | 'dark';
   theme: ThemePalette;
 }) {
-  const dim = size === 'sm' ? 32 : size === 'lg' ? 44 : 36;
-  const fontSize = size === 'sm' ? 12 : size === 'lg' ? 15 : 13;
-  const initials = getInitials(businessName, 'VA');
+  const dim =
+    size === 'sm' ? 32 : size === 'lg' ? 48 : size === 'xl' ? 92 : 36;
+  const bg = variant === 'dark' ? theme.secondary : theme.primaryDark;
+  const outerBorder =
+    variant === 'dark' ? theme.primaryDark : theme.secondary;
+  const ringOuter =
+    variant === 'dark' ? theme.primaryDark : theme.secondary;
+  const ringInner =
+    variant === 'dark' ? 'rgba(84, 43, 53, 0.55)' : theme.primary;
+  const tickColor =
+    variant === 'dark' ? theme.primaryDark : theme.secondary;
+  const dotColor =
+    variant === 'dark' ? theme.primaryDark : theme.secondary;
 
   return (
     <View
+      accessibilityLabel={businessName ? `${businessName} logo` : 'Brand logo'}
       style={[
         styles.brandMark,
         {
           width: dim,
           height: dim,
-          borderRadius: size === 'lg' ? 12 : 9,
-          backgroundColor: variant === 'dark' ? theme.secondary : theme.primaryDark,
-          borderColor: variant === 'dark' ? 'rgba(214, 189, 165, 0.5)' : theme.primaryDark,
+          borderRadius: size === 'xl' ? 20 : size === 'lg' ? 14 : 9,
+          borderColor: 'transparent',
         },
       ]}
     >
-      <Text
-        style={[
-          styles.brandMarkText,
-          {
-            fontSize,
-            color: variant === 'dark' ? theme.primaryDark : theme.onDark,
-          },
-        ]}
-      >
-        {initials}
-      </Text>
+      <Svg width={dim} height={dim} viewBox="0 0 64 64" fill="none">
+        <Rect width={64} height={64} rx={14} fill={bg} />
+        <Rect
+          x={3}
+          y={3}
+          width={58}
+          height={58}
+          rx={11}
+          stroke={outerBorder}
+          strokeOpacity={0.35}
+          strokeWidth={1.5}
+        />
+        <Circle
+          cx={32}
+          cy={32}
+          r={16}
+          stroke={ringOuter}
+          strokeWidth={2.5}
+        />
+        <Circle
+          cx={32}
+          cy={32}
+          r={9.5}
+          stroke={ringInner}
+          strokeWidth={2.25}
+        />
+        <Path
+          d="M32 13v5M32 46v5M13 32h5M46 32h5"
+          stroke={tickColor}
+          strokeWidth={2.25}
+          strokeLinecap="round"
+        />
+        <Circle cx={32} cy={32} r={3} fill={dotColor} />
+      </Svg>
     </View>
   );
 }
@@ -643,13 +676,9 @@ const styles = StyleSheet.create({
     fontSize: 11,
   },
   brandMark: {
-    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  brandMarkText: {
-    fontWeight: '700',
-    letterSpacing: 0.4,
+    overflow: 'hidden',
   },
   errorBanner: {
     borderWidth: 1,
