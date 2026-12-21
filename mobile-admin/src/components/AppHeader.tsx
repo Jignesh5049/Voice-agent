@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { monoFont, type ThemePalette } from '../theme';
-import { formatTimezoneShort, type Tab } from '../utils';
+import type { ThemePalette } from '../theme';
+import type { Tab } from '../utils';
 import { BrandMark } from './ui';
 
 const SCREEN_TITLES: Record<Tab, string> = {
@@ -16,7 +16,6 @@ export function AppHeader({
   tab,
   businessName,
   isOpen,
-  timezone,
   theme,
 }: {
   tab: Tab;
@@ -25,31 +24,7 @@ export function AppHeader({
   timezone?: string | null;
   theme: ThemePalette;
 }) {
-  const tz = timezone || 'Asia/Kolkata';
-  const [clock, setClock] = useState('');
-
-  useEffect(() => {
-    const tick = () => {
-      try {
-        setClock(
-          new Date().toLocaleTimeString('en-IN', {
-            timeZone: tz,
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: true,
-          }),
-        );
-      } catch {
-        setClock('');
-      }
-    };
-    tick();
-    const timer = setInterval(tick, 30000);
-    return () => clearInterval(timer);
-  }, [tz]);
-
   const statusKnown = typeof isOpen === 'boolean';
-  const tzShort = formatTimezoneShort(tz);
 
   return (
     <View
@@ -63,18 +38,9 @@ export function AppHeader({
     >
       <View style={styles.left}>
         <BrandMark businessName={businessName} size="sm" theme={theme} />
-        <View style={styles.titles}>
-          <Text style={[styles.title, { color: theme.text }]} numberOfLines={1}>
-            {SCREEN_TITLES[tab]}
-          </Text>
-          <Text
-            style={[styles.subtitle, { color: theme.textMuted }]}
-            numberOfLines={1}
-          >
-            {businessName}
-            {clock ? ` · ${clock} ${tzShort}` : ''}
-          </Text>
-        </View>
+        <Text style={[styles.title, { color: theme.text }]} numberOfLines={1}>
+          {SCREEN_TITLES[tab]}
+        </Text>
       </View>
 
       {statusKnown && (
@@ -113,7 +79,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderBottomWidth: 1,
     gap: 10,
   },
@@ -124,20 +90,11 @@ const styles = StyleSheet.create({
     gap: 10,
     minWidth: 0,
   },
-  titles: {
-    flex: 1,
-    minWidth: 0,
-  },
   title: {
-    fontSize: 16,
+    flex: 1,
+    fontSize: 17,
     fontWeight: '700',
     letterSpacing: -0.2,
-  },
-  subtitle: {
-    fontSize: 11,
-    fontFamily: monoFont,
-    marginTop: 1,
-    fontVariant: ['tabular-nums'],
   },
   statusPill: {
     flexDirection: 'row',

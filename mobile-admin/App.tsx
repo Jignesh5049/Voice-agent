@@ -162,87 +162,84 @@ function Console() {
   }
 
   const showingSubScreen = tab === 'Account' && accountSubScreen !== null;
+  const darkTopBar = !profile && !leaving;
 
   return (
-    <SafeAreaView
-      edges={['top', 'left', 'right']}
-      style={[
-        styles.safe,
-        { backgroundColor: profile ? theme.surface : theme.bg },
-      ]}
-    >
-      <StatusBar barStyle="dark-content" />
-      {leaving ? (
-        <View style={[styles.center, { backgroundColor: theme.bg }]}>
-          <ActivityIndicator
-            accessibilityLabel="Signing out"
-            color={theme.primary}
-            size="large"
-          />
-        </View>
-      ) : !profile ? (
-        <LoginScreen
-          api={api}
-          apiConfigured={!!apiOrigin}
-          businessName={businessName}
-          expired={expired}
-          theme={theme}
-          onSuccess={user => {
-            setProfile(user);
-            setExpired(false);
-            setTab('Overview');
-            setAccountSubScreen(null);
-          }}
+    <View style={[styles.flex, { backgroundColor: darkTopBar ? theme.primaryDark : theme.surface }]}>
+      <SafeAreaView
+        edges={['top', 'left', 'right']}
+        style={[
+          styles.safe,
+          { backgroundColor: darkTopBar ? theme.primaryDark : profile ? theme.surface : theme.bg },
+        ]}
+      >
+        <StatusBar
+          barStyle={darkTopBar ? 'light-content' : 'dark-content'}
         />
-      ) : (
-        <View style={[styles.shell, { backgroundColor: theme.bg }]}>
-          {showingSubScreen ? (
-            <View
-              style={[
-                styles.subHeader,
-                {
-                  backgroundColor: theme.surface,
-                  borderBottomColor: theme.border,
-                },
-              ]}
-            >
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Back to account"
-                hitSlop={10}
-                onPress={() => setAccountSubScreen(null)}
-                style={({ pressed }) => [
-                  styles.backBtn,
-                  { backgroundColor: pressed ? theme.bg : 'transparent' },
+        {leaving ? (
+          <View style={[styles.center, { backgroundColor: theme.bg }]}>
+            <ActivityIndicator
+              accessibilityLabel="Signing out"
+              color={theme.primary}
+              size="large"
+            />
+          </View>
+        ) : !profile ? (
+          <LoginScreen
+            api={api}
+            apiConfigured={!!apiOrigin}
+            businessName={businessName}
+            expired={expired}
+            theme={theme}
+            onSuccess={user => {
+              setProfile(user);
+              setExpired(false);
+              setTab('Overview');
+              setAccountSubScreen(null);
+            }}
+          />
+        ) : (
+          <View style={[styles.shell, { backgroundColor: theme.bg }]}>
+            {showingSubScreen ? (
+              <View
+                style={[
+                  styles.subHeader,
+                  {
+                    backgroundColor: theme.surface,
+                    borderBottomColor: theme.border,
+                  },
                 ]}
               >
-                <ArrowLeft size={20} color={theme.text} strokeWidth={1.8} />
-              </Pressable>
-              <View style={styles.subHeaderCopy}>
-                <Text style={[styles.subHeaderTitle, { color: theme.text }]}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Back to account"
+                  hitSlop={10}
+                  onPress={() => setAccountSubScreen(null)}
+                  style={({ pressed }) => [
+                    styles.backBtn,
+                    { backgroundColor: pressed ? theme.bg : 'transparent' },
+                  ]}
+                >
+                  <ArrowLeft size={20} color={theme.text} strokeWidth={1.8} />
+                </Pressable>
+                <Text
+                  style={[styles.subHeaderTitle, { color: theme.text }]}
+                  numberOfLines={1}
+                >
                   {accountSubScreen === 'menu'
                     ? 'Menu catalog'
                     : 'Store settings'}
                 </Text>
-                <Text
-                  style={[styles.subHeaderSub, { color: theme.textMuted }]}
-                  numberOfLines={1}
-                >
-                  {accountSubScreen === 'menu'
-                    ? 'Manage dish prices and availability'
-                    : 'Operations, timezone and kitchen printer'}
-                </Text>
               </View>
-            </View>
-          ) : (
-            <AppHeader
-              tab={tab}
-              businessName={businessName}
-              isOpen={storeSettings?.acceptingOrders ?? storeSettings?.isOpen}
-              timezone={activeTimezone}
-              theme={theme}
-            />
-          )}
+            ) : (
+              <AppHeader
+                tab={tab}
+                businessName={businessName}
+                isOpen={storeSettings?.acceptingOrders ?? storeSettings?.isOpen}
+                timezone={activeTimezone}
+                theme={theme}
+              />
+            )}
 
           <Animated.View style={[styles.flex, { opacity: fadeAnim }]}>
             {tab === 'Overview' && (
@@ -307,7 +304,8 @@ function Console() {
           />
         </View>
       )}
-    </SafeAreaView>
+      </SafeAreaView>
+    </View>
   );
 }
 
@@ -329,7 +327,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 11,
     borderBottomWidth: 1,
   },
   backBtn: {
@@ -339,17 +337,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  subHeaderCopy: {
-    flex: 1,
-    minWidth: 0,
-  },
   subHeaderTitle: {
-    fontSize: 16,
+    flex: 1,
+    fontSize: 17,
     fontWeight: '700',
     letterSpacing: -0.2,
-  },
-  subHeaderSub: {
-    fontSize: 11,
-    marginTop: 1,
   },
 });

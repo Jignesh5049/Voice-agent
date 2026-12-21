@@ -63,27 +63,16 @@ export function BottomNav({
             style={({ pressed }) => [
               styles.item,
               {
-                opacity: pressed ? 0.78 : 1,
+                opacity: pressed ? 0.65 : 1,
                 transform: [{ scale: pressed ? 0.96 : 1 }],
               },
             ]}
           >
-            {isSelected && (
-              <View
-                style={[styles.indicator, { backgroundColor: theme.primary }]}
-              />
-            )}
-
-            <View
-              style={[
-                styles.iconWrap,
-                isSelected && { backgroundColor: theme.primarySoft },
-              ]}
-            >
+            <View style={styles.iconWrap}>
               <Icon
-                size={20}
-                color={isSelected ? theme.primary : theme.textMuted}
-                strokeWidth={isSelected ? 2 : 1.6}
+                size={21}
+                color={isSelected ? theme.primaryDark : theme.textMuted}
+                strokeWidth={isSelected ? 2.25 : 1.6}
               />
               {showBadge && (
                 <View
@@ -124,45 +113,35 @@ export function BottomNav({
 const styles = StyleSheet.create({
   bar: {
     flexDirection: 'row',
-    borderTopWidth: StyleSheet.hairlineWidth > 0 ? 1 : 1,
-    paddingTop: 6,
+    borderTopWidth: 1,
+    paddingTop: 10,
     paddingHorizontal: 6,
   },
   item: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 3,
+    gap: 4,
     paddingVertical: 2,
-    position: 'relative',
-  },
-  indicator: {
-    position: 'absolute',
-    top: -6,
-    width: 28,
-    height: 2.5,
-    borderBottomLeftRadius: 3,
-    borderBottomRightRadius: 3,
   },
   iconWrap: {
-    minWidth: 48,
-    height: 30,
-    borderRadius: 15,
+    width: 28,
+    height: 24,
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
   },
   label: {
     fontSize: 11,
-    letterSpacing: -0.1,
+    letterSpacing: 0,
   },
   badge: {
     position: 'absolute',
-    top: -2,
-    right: 2,
-    minWidth: 17,
-    height: 17,
-    borderRadius: 9,
+    top: -4,
+    right: -8,
+    minWidth: 16,
+    height: 16,
+    borderRadius: 8,
     borderWidth: 1.5,
     paddingHorizontal: 4,
     alignItems: 'center',
